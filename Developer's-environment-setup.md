@@ -2,7 +2,7 @@
 
 The whole setup is based on VirtualBox virtual machine wrapped on a high level with Vagrant. We are using setup provided by [@florczakraf](https://github.com/florczakraf).
 
-The whole system is based on Django (now it's version 1.4) and PostgreSQL (ver. ??).
+The whole system is based on Django (now it's version 1.4) and PostgreSQL (ver. 9.5).
 
 ## You will need
 
