@@ -24,16 +24,15 @@ Similarly, queue of each group is in table **records_queue**. Most important col
 ### Miscellaneous
 ## Triggers and functions
 All triggers are split into three versions:
-* _dt() - performs function on old entity_id
-* _it() - performs function on new entity_id
-* _ut() - contains some logic whether run designated function on old, new or both entity_id
-
-
+* _dt() performs function on DELETE
+* _it() performs function on INSERT
+* _ut() performs function on UPDATE
 ###What?
 All four(twelve) triggers work the same way, only operating on different tables and views. First they delete every row in given table for given id, and then they reinsert rows fetching them from specified view. For example:
 
-`DELETE FROM courses_studentpointsview csp WHERE csp.student_id = id;
-INSERT INTO courses_studentpointsview
+`DELETE FROM courses_studentpointsview csp WHERE csp.student_id = id;`
+
+`INSERT INTO courses_studentpointsview
 SELECT * FROM student_course_points_unmaterialized scp
 WHERE scp.student_id = id;`
 
