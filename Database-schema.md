@@ -27,8 +27,9 @@ All triggers are split into three versions:
 * _dt() performs function on DELETE
 * _it() performs function on INSERT
 * _ut() performs function on UPDATE
+
 ###What?
-All four(twelve) triggers work the same way, only operating on different tables and views. First they delete every row in given table for given id, and then they reinsert rows fetching them from specified view. For example:
+All triggers work the same way, only operating on different tables and views. First they delete every row in given table for given id, and then they reinsert rows fetching them from specified view. For example:
 
 `DELETE FROM courses_studentpointsview csp WHERE csp.student_id = id;`
 
@@ -37,10 +38,13 @@ SELECT * FROM student_course_points_unmaterialized scp
 WHERE scp.student_id = id;`
 
 ###When?
+Whenever an DELETE, INSERT or UPDATE occurs on **courses_semester** OR **courses_pointsofcourseentities** a trigger is executed(after the action)
+
+It also seems that half of the triggers aren't used anywhere.
 
 ###Why?
-no właśnie...
+After a brief look into both views(users_openingtimesview_unmaterialized and student_course_points_unmaterialized) the logic behind seems to be like this:
 
+Whenever you change something about the semester we have to recalculate opening times for each student. It is done by "calculating" it on the view.
 
-
-## Views
+Similarly, whenever you change data in courses_pointsofcourseenetities, every student that had something to do with edited course must have his points recalculated.
