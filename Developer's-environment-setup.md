@@ -2,42 +2,38 @@
 
 The whole setup is based on VirtualBox virtual machine wrapped on a high level with Vagrant. We are using setup provided by [@florczakraf](https://github.com/florczakraf).
 
-The whole system is based on Django (now it's version 1.4) and PostgreSQL (ver. 9.5).
+The whole system is based on Django (now it's version 1.4.2) and PostgreSQL (ver. 9.5).
 
 ## You will need
 
 1. Installed VirtualBox and Vagrant
 2. Database dump
-3. Access to this repository: https://github.com/florczakraf/zapisy_env (in case it is not open after some time)
 
 ## Setup environment
 
 1. Install VirtualBox and Vagrant.
-2. Clone this repository: [florczakraf/zapisy_env](https://github.com/florczakraf/zapisy_env). 
-3. run `vagrant up` in this repository's directory. It will be the *main project directory*.
-4. Clone this repository ( https://github.com/lewymati/projektzapisy ) inside of the _main project directory_. This directory will be shared with the virtual machine. Let's call it *project directory*. The root directory of Django application will be called *app directory*
-5. Copy database dump (`.sql` file, not `.sql.gz`) into _main project directory_.
+2. Clone this repository ( https://github.com/lewymati/projektzapisy ). It's directory will be shared with the virtual machine. Let's call it *project directory*. The root directory of Django application — `zapisy` — will be called *app directory*.
+3. Run `vagrant up` inside *project directory*.
+4. Copy database dump (`.sql` file, not `.sql.gz`) into _project directory_.
 
 ## Setup project
 
-1. SSH into your virtual machine (run `vagrant ssh` in _main project directory_).
-2. Run `prepare-env` bash alias. You always need to run this script.
-3. Go to `/var/www` - if you run `ls` here, you will see the directories shared with your OS. You should be able to access the _project directory_ from here.
-4. Copy the `settings_local.py` file into `<project_directory>/zapisy`. 
-5. Import DB backup running `sudo su - postgres -c "psql -f <absolute_path_to_dump> fereol"`.
+1. SSH into your virtual machine (run `vagrant ssh` in _project directory_).
+2. Go to `/vagrant` — if you run `ls` here, you will see the directories shared with your OS. You should be able to access the _app directory_ from here.
+3. Go to *app direcotry* and run `get-settings`. It will copy `settings_local.py` file which overrides some of project's default settings like database connection information and `DEBUG` mode.
+4. If your database dump file name is `a_dump_20160301.sql` run `load-database` and go to point 6. otherwise go to point 5.
+5. Import DB dump by running `sudo su - postgres -c "psql -f <absolute_path_to_dump> fereol"`.
 6. Change password for one of the admin users, eg. `user_19`. You can do it by running `python manage.py changepassword user_19` inside _app directory_.
 
 ## Running the server
 
-1. SSH to virtual machine and run `prepare-env`.
-2. Go to _app directory_
-3. Run `python manage.py runserver 0.0.0.0:8000`
-4. Now you can launch `localhost:8002` on your machine's web browser. :+1: 
+1. Go to _app directory_
+2. Run `python manage.py runserver 0.0.0.0:8000`
+3. Now you can launch `localhost:8002` on your machine's web browser. :+1: 
 
 ## Worth noting
 
- * You should always run `prepare-env` after SSH-ing into virtual machine
- * You can turn-off the virtual machine by running `vagrant halt` inside the _main project directory_
+ * You can turn off the virtual machine by running `vagrant halt` inside the _project directory_ (when you're outside VM)
 
 # Troubleshooting
 
