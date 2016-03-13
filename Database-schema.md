@@ -16,6 +16,16 @@ Similarly, queue of each group is in table **records_queue**. Most important col
 * _time_ (the queue order is obviously based on time - the earlier you enqueue, the higher position you are)
 
 ### Groups and Permissions
+//todo uploadnac pz_auth.png
+
+We currently have only three groups:
+* Opiekun studiów zamawianych
+* Sekretariat
+* Tutorzy
+
+Please note that the permissions are used **to distinct responsibilities between each group in _admin panel_**(or add specific permission to specific user like _pkanarek_). Student accounts are not applicable for this area of application, as you do not have access to admin panel as a student.
+
+Security rules about students(rules like: you can add yourself to a course group, but not remove another student from it) are somewhere else.
 
 ### Courses
 //todo uploadnac pz_courses.png
