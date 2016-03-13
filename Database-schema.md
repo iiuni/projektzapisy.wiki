@@ -6,7 +6,7 @@ The following document contains information about how the project's database is 
 //todo uploadnac pz_users.png
 
 Both **users_extendeduser** and **users_userprofile** contain columns _is_zamawiany_, _is_employee_, _is_student_. 
-(we are currently using -TODO- to get that data)
+(we are currently using ??? to get that data)
 
 Information about which student belongs in what group is held in **records_record**.
 
@@ -33,8 +33,10 @@ Security rules about students(rules like: you can add yourself to a course group
 Main entities here are **courses_course** - which corresponds to many editions of the same course and **courses_courseentity** - which has generic course information. Think of it as courses_course holds Algebra 2016, Algebra 2015, etc. and courses_courseentity is just generic Algebra
 
 ### Polls
-
+//todo
 ### Miscellaneous
+//todo
+
 ## Triggers and functions
 All triggers are split into three versions:
 * _dt() performs function on DELETE
