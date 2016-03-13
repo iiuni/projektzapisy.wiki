@@ -22,6 +22,21 @@ Similarly, queue of each group is in table **records_queue**. Most important col
 ### Polls
 
 ### Miscellaneous
-## Triggers
+## Triggers and functions
+All triggers are split into three versions:
+* _dt()
+    performs function on old entity_id
+* _it() 
+    performs function on new entity_id
+* _ut()
+    contains some logic whether run designated function on old, new or both entity_id
+
+### TRIGGER change_student_update_points
+
+### TRIGGER change_student_update_user_opening_times
+
+### TRIGGER change_semester_update_user_opening_times
+
+### TRIGGER change_entity_update_points
 
 ## Views
