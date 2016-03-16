@@ -38,7 +38,7 @@ Wydarzenia, rezerwacje, ogólnie cała zakładka "Sale". Brak testów.
 Różne statystyki i listy. Niestety nie wyświetla mi się to po skonfigurowaniu środowiska developerskiego i po wejściu na http://localhost:8002/statistics/ .
 
 ## `/apps/users`
-TBD
+Zarządzanie użytkownikami i innych różnymi wariantami: studentami, pracownikami, studentami zamawianymi, studentami zamawianymi z 2012. Nie wiedzieć czemu jest też tutaj coś co się nazywa "Program studiów", jest model do trzymania maili opiekunów studiów zamawianych oraz coś do trzymania czasów otwarcia T0.
 
 ## `/apps/utils`
 TBD
