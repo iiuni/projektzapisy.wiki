@@ -7,10 +7,17 @@ TBD
 TBD
 
 ## `/apps/grade`
-TBD
+Ocena zajęć. Dużo tabelek, ciężkawy kodzik. Brak testów jednostkowych. Są dwa podkatalogi:
+
+### `/apps/grade/polls`
+Właściwa ocena zajęć, którą robi student po wygenerowaniu kluczy. Strona główna oceny zajęć też jest tutaj.
+
+### `/apps/grade/ticket_create`
+Strony odpowiedzialne za generowanie klucza.
+
 
 ## `/apps/help`
-TBD
+Proste statyczne strony z pomocą. Brak jakiejkolwiek bazy danych.
 
 ## `/apps/news`
 Aplikacja obsługująca aktualności na stronie. Trochę syfiasty kod, ale ma proste odpowiedzialności. Jest kilka testów jednostkowych.
