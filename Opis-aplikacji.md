@@ -27,7 +27,7 @@ Zarządzanie tymi powiadomieniami mailowymi, które tak naprawdę nie działają
 ## `/apps/offer`
 Aż cztery podaplikacje:
 * `desiderata` - ???
-* `preferences` - Tutaj chyba prowadzący wybierają w których przedmiotach są chętni uczestniczyć (np. prowadząc grupę ćwiczeniową, repetytorium), a w których nie.
+* `preferences` - Tutaj chyba prowadzący wybierają w których przedmiotach są chętni uczestniczyć (np. prowadząc grupę ćwiczeniową, repetytorium), a w których nie. Tylko w tym katalogu są testy.
 * `proposal` - Możliwość dawania propozycji przedmiotów dla nauczycieli.
 * `vote` - Głosowanie, podsumowanie głosowania, znane nam z punktu widzenia studenta.
 
@@ -35,7 +35,7 @@ Aż cztery podaplikacje:
 Wydarzenia, rezerwacje, ogólnie cała zakładka "Sale". Brak testów.
 
 ## `/apps/statistics`
-TBD
+Różne statystyki i listy. Niestety nie wyświetla mi się to po skonfigurowaniu środowiska developerskiego i po wejściu na http://localhost:8002/statistics/ .
 
 ## `/apps/users`
 TBD
