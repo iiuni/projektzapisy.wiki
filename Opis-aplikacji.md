@@ -1,7 +1,7 @@
 # Opis aplikacji
 
 ## `/apps/email_change`
-TBD
+Aplikacja która ma jedną odpowiedzialność: zmianę maila. Mozna sobie zobaczyć ten widok, jak się wejdzie w swoje konto i kliknie w "zmień adres email". Wygląda to jak albo jakiś plugin przekopiowany z internetu, albo jakiś kod potrzebny do odpalenia pluginu o nazwie "django-email-change". Raczej to pierwsze (czyli Copy-Paste'a), bo nie widzę w `requirements.txt` takiego czegoś.
 
 ## `/apps/enrollment`
 TBD
@@ -14,7 +14,6 @@ Właściwa ocena zajęć, którą robi student po wygenerowaniu kluczy. Strona g
 
 ### `/apps/grade/ticket_create`
 Strony odpowiedzialne za generowanie klucza.
-
 
 ## `/apps/help`
 Proste statyczne strony z pomocą. Brak jakiejkolwiek bazy danych.
