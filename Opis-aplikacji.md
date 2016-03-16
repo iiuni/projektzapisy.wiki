@@ -4,16 +4,16 @@
 Aplikacja która ma jedną odpowiedzialność: zmianę maila. Mozna sobie zobaczyć ten widok, jak się wejdzie w swoje konto i kliknie w "zmień adres email". Wygląda to jak albo jakiś plugin przekopiowany z internetu, albo jakiś kod potrzebny do odpalenia pluginu o nazwie "django-email-change". Raczej to pierwsze (czyli Copy-Paste'a), bo nie widzę w `requirements.txt` takiego czegoś.
 
 ## `/apps/enrollment`
-TBD
+Zapisy na zajęcia :) Są dwa podkatalogi:
+
+* `courses` - Opisy dostępnych zajęć, grup, semestrów, sal zajęciowych, punktów ECTS, tagów
+* `records` - Właściwe "zapisy", czyli połączenia między studentami a kursami, kolejki, przypięcia przedmiotów
 
 ## `/apps/grade`
 Ocena zajęć. Dużo tabelek, ciężkawy kodzik. Brak testów jednostkowych. Są dwa podkatalogi:
 
-### `/apps/grade/polls`
-Właściwa ocena zajęć, którą robi student po wygenerowaniu kluczy. Strona główna oceny zajęć też jest tutaj.
-
-### `/apps/grade/ticket_create`
-Strony odpowiedzialne za generowanie klucza.
+* `polls` - Właściwa ocena zajęć, którą robi student po wygenerowaniu kluczy. Strona główna oceny zajęć też jest tutaj.
+* `ticket_create` - Strony odpowiedzialne za generowanie klucza.
 
 ## `/apps/help`
 Proste statyczne strony z pomocą. Brak jakiejkolwiek bazy danych.
