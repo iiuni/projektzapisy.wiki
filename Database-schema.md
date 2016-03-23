@@ -3,7 +3,7 @@ The following document contains information about how the project's database is 
 
 ## Models and relationships
 ### Users
-//todo uploadnac pz_users.png
+![](http://i.imgur.com/VpKxKJU.png)
 
 Both **users_extendeduser** and **users_userprofile** contain columns _is_zamawiany_, _is_employee_, _is_student_. 
 (we are currently using ??? to get that data)
