@@ -28,7 +28,7 @@ Please note that the permissions are used **to distinct responsibilities between
 Security rules about students(rules like: you can add yourself to a course group, but not remove another student from it) are somewhere else.
 
 ### Courses
-//todo uploadnac pz_courses.png
+![](http://i.imgur.com/Dm9fgmi.png)
 
 Main entities here are **courses_course** - which corresponds to many editions of the same course and **courses_courseentity** - which has generic course information. Think of it as courses_course holds Algebra 2016, Algebra 2015, etc. and courses_courseentity is just generic Algebra
 
