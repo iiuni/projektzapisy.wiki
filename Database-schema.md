@@ -17,6 +17,7 @@ Similarly, queue of each group is in table **records_queue**. Most important col
 
 ### Groups and Permissions
 ![](http://i.imgur.com/rCE5GyW.png)
+
 We currently have only three groups:
 * Opiekun studiów zamawianych
 * Sekretariat
