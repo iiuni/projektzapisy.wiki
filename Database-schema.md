@@ -33,7 +33,14 @@ Security rules about students(rules like: you can add yourself to a course group
 Main entities here are **courses_course** - which corresponds to many editions of the same course and **courses_courseentity** - which has generic course information. Think of it as courses_course holds Algebra 2016, Algebra 2015, etc. and courses_courseentity is just generic Algebra
 
 ### Polls
-//todo
+This is how single choice questions are stored:
+
+![](http://i.imgur.com/DIW9HHQ.png)
+
+..and those are multiple choice:
+
+![](http://i.imgur.com/G9NgRLj.png)
+
 ### Scheduled Events
 ![](http://i.imgur.com/GHmFPPE.png)
 
