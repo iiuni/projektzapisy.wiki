@@ -46,7 +46,7 @@ We have three types of questions:
 ####How the poll remembers user's answers:
 (given the user is somehow associated with 'ticket' ? )
 
-![](http://i.imgur.com/xTLA08R.png)
+![](http://i.imgur.com/XReQN0E.png)
 
 ### Scheduled Events
 ![](http://i.imgur.com/GHmFPPE.png)
