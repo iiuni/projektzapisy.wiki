@@ -48,6 +48,12 @@ We have three types of questions:
 
 ![](http://i.imgur.com/XReQN0E.png)
 
+###How the poll is created?
+
+Poll is created by predefined template, one of those:
+
+![](http://i.imgur.com/BnflYjK.png)
+
 ## Scheduled Events
 ![](http://i.imgur.com/GHmFPPE.png)
 
