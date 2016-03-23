@@ -43,6 +43,11 @@ We have three types of questions:
 ![](http://i.imgur.com/IKTcvhO.png)
 
 
+####How the poll remembers user's answers:
+(given the user is somehow associated with 'ticket' ? )
+
+![](http://i.imgur.com/xTLA08R.png)
+
 ### Scheduled Events
 ![](http://i.imgur.com/GHmFPPE.png)
 
