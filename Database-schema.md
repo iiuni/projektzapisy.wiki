@@ -34,8 +34,8 @@ Main entities here are **courses_course** - which corresponds to many editions o
 
 ### Polls
 //todo
-### Miscellaneous
-//todo
+### Scheduled Events
+![](http://i.imgur.com/vMAnqoB.png)
 
 ## Triggers and functions
 All triggers are split into three versions:
