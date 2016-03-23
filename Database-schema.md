@@ -62,7 +62,7 @@ The poll has OneToMany relationship with saved_ticket so we can get all the answ
 
 ![](http://i.imgur.com/XReQN0E.png)
 
-##How the unique poll fetches its questions?
+###How the unique poll fetches its questions?
 
 ![](http://i.imgur.com/cOrd5By.png)
 
