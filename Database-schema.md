@@ -16,8 +16,7 @@ Similarly, queue of each group is in table **records_queue**. Most important col
 * _time_ (the queue order is obviously based on time - the earlier you enqueue, the higher position you are)
 
 ### Groups and Permissions
-//todo uploadnac pz_auth.png
-
+![](http://i.imgur.com/rCE5GyW.png)
 We currently have only three groups:
 * Opiekun studiów zamawianych
 * Sekretariat
