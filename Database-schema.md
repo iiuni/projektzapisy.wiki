@@ -42,11 +42,6 @@ We have three types of questions:
 ####Open choice
 ![](http://i.imgur.com/IKTcvhO.png)
 
-
-####How the poll remembers user's answers:
-
-![](http://i.imgur.com/XReQN0E.png)
-
 ###How the poll is created?
 
 Poll is created by predefined template, one of those:
@@ -62,7 +57,10 @@ For example:
 * Using a template 'Wykład' it automatically generates us a section with few basic questions
 * Given user provides a valid ticket, he can vote on his polls
 * If he does so, we remember only the answers in saved_ticked(and the questions can be fetched easily, since answer is linked to a question)
-* The poll has OneToMany relationship with saved_ticket
+
+The poll has OneToMany relationship with saved_ticket so we can get all the answers with following schema:
+
+![](http://i.imgur.com/XReQN0E.png)
 
 
 ## Scheduled Events
