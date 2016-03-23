@@ -1,8 +1,8 @@
 The following document contains information about how the project's database is structured. Feel free to edit it as you add new DBcontent or alter any of its existing parts. 
 
+***
 
-## Models and relationships
-### Users
+## Users
 ![](http://i.imgur.com/VpKxKJU.png)
 
 Both **users_extendeduser** and **users_userprofile** contain columns _is_zamawiany_, _is_employee_, _is_student_. 
@@ -15,7 +15,7 @@ Similarly, queue of each group is in table **records_queue**. Most important col
 * _priority_(self explanatory)
 * _time_ (the queue order is obviously based on time - the earlier you enqueue, the higher position you are)
 
-### Groups and Permissions
+## Groups and Permissions
 ![](http://i.imgur.com/rCE5GyW.png)
 
 We currently have only three groups:
@@ -27,12 +27,12 @@ Please note that the permissions are used **to distinct responsibilities between
 
 Security rules about students(rules like: you can add yourself to a course group, but not remove another student from it) are somewhere else.
 
-### Courses
+## Courses
 ![](http://i.imgur.com/Dm9fgmi.png)
 
 Main entities here are **courses_course** - which corresponds to many editions of the same course and **courses_courseentity** - which has generic course information. Think of it as courses_course holds Algebra 2016, Algebra 2015, etc. and courses_courseentity is just generic Algebra
 
-### Polls
+## Polls
 We have three types of questions:
 
 ####Single choice
@@ -48,8 +48,11 @@ We have three types of questions:
 
 ![](http://i.imgur.com/XReQN0E.png)
 
-### Scheduled Events
+## Scheduled Events
 ![](http://i.imgur.com/GHmFPPE.png)
+
+
+***
 
 ## Triggers and functions
 All triggers are split into three versions:
