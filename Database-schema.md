@@ -54,6 +54,10 @@ Poll is created by predefined template, one of those:
 
 ![](http://i.imgur.com/BnflYjK.png)
 
+the linking looks like:
+
+![](http://i.imgur.com/eBNqwEX.png)
+
 ## Scheduled Events
 ![](http://i.imgur.com/GHmFPPE.png)
 
