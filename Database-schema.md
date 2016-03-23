@@ -44,7 +44,6 @@ We have three types of questions:
 
 
 ####How the poll remembers user's answers:
-(given the user is somehow associated with 'ticket' ? )
 
 ![](http://i.imgur.com/XReQN0E.png)
 
@@ -57,6 +56,14 @@ Poll is created by predefined template, one of those:
 the linking looks like:
 
 ![](http://i.imgur.com/eBNqwEX.png)
+
+For example:
+* We want to create a poll for 'Algebra 2016'
+* Using a template 'Wykład' it automatically generates us a section with few basic questions
+* Given user provides a valid ticket, he can vote on his polls
+* If he does so, we remember only the answers in saved_ticked(and the questions can be fetched easily, since answer is linked to a question)
+* The poll has OneToMany relationship with saved_ticket
+
 
 ## Scheduled Events
 ![](http://i.imgur.com/GHmFPPE.png)
