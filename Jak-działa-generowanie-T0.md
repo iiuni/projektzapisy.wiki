@@ -19,3 +19,8 @@ Informacje o głosach bierzemy prosto z tabeli z głosami, bonus ECTS i oceny za
 
 Dodatkowo, na początku łatwo się ztrollować bo w tabeli `users_student` jest pole `t0` i jest kilka metod które zajmują się obliczeniem tego pola, jednak są one używane w różnych miejscach.
 
+Aby przetestować te wszystkie widoki, trzeba mieć najpierw jakiś semestr, który ma ciągle otwarte zapisy. Nie wiemy jeszcze dobrze jak tworzy się nowy semestr, więc zrobiłem po prostu
+```
+fereol=# UPDATE courses_semester SET records_closing = now() + interval '3 days' WHERE id = 334;
+```
+Które przedlużają trochę zapisy na letni semestr 2016 :)
