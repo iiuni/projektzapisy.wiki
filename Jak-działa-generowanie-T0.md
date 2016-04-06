@@ -24,3 +24,11 @@ Aby przetestować te wszystkie widoki, trzeba mieć najpierw jakiś semestr, kt�
 fereol=# UPDATE courses_semester SET records_closing = now() + interval '3 days' WHERE id = 334;
 ```
 Które przedlużają trochę zapisy na letni semestr 2016 :)
+
+## Ręczne odświeżenie danego semestru
+
+```
+fereol=> SELECT users_openingtimesview_refresh_for_semester(334);
+```
+
+Dany semestr musi mieć ciągle otwarte zapisy!
