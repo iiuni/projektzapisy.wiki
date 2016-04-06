@@ -25,10 +25,11 @@ fereol=# UPDATE courses_semester SET records_closing = now() + interval '3 days'
 ```
 Które przedlużają trochę zapisy na letni semestr 2016 :)
 
-## Ręczne odświeżenie danego semestru
+### Ręczne odświeżenie danego semestru
 
 ```
 fereol=> SELECT users_openingtimesview_refresh_for_semester(334);
 ```
+gdzie `334` to identyfikator semestru z tabeli `courses_semester`.
 
-Dany semestr musi mieć ciągle otwarte zapisy!
+Uwaga: *Dany semestr musi mieć ciągle otwarte zapisy!*
