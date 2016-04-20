@@ -1,6 +1,8 @@
 pytania do Przemki:
+- czy jest data po której nie zmieniają się terminy zajęć grup.
 - import planu z panelu Admina - czy działa(ł)?
 - początek i koniec korekty w adminie - nadmiarowe pola?
+- jak co roku dodawani są studenci?
 
 
 pytania do Maćka:
@@ -9,3 +11,4 @@ czy to nie powoduje, że po zamknięciu zapisów ludzie są wciągani z kolejki 
 - migracje - czy one działają na produkcji? czy możemy się ich bezpiecznie pozbyć.
 - createTerms - naprawiliśmy (bez duplikatów), czy można to odpalać bezpiecznie na produkcji
 - Czy były wykonywane migracje ręcznie (nie ma ich w repo) (np. oferta statusy 2,3->1)?
+- czy można usunąć sale z podkreśleniami
