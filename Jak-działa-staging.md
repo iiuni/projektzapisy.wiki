@@ -23,5 +23,5 @@ git pull https://bpodrygajlo@github.com/lewymati/projektzapisy.git cyclical_rese
 
 ## Obsługa `nginx` i `gunicorn_django`
 
-`nginx` - Serwer HTTP/Proxy: `sudo service nxinx {restart|whatever_you_want}`
-`gunicorn` - Serwer aplikacji. Uruchamianie: `sudo ./etc/init.d/zapisy_gunicorn (start|stop|restart)`. Wymaga restartu po zmianie plików aplikacji.
+* `nginx` - Serwer HTTP/Proxy: `sudo service nxinx {restart|whatever_you_want}`
+* `gunicorn` - Serwer aplikacji. Uruchamianie: `sudo ./etc/init.d/zapisy_gunicorn (start|stop|restart)`. Nie powinno wymagać restartu po zmianie plików aplikacji (no pewnie oprócz template'ów).
