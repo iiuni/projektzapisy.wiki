@@ -21,7 +21,7 @@ git checkout cyclical_reservations
 git pull https://bpodrygajlo@github.com/lewymati/projektzapisy.git cyclical_reservations
 ```
 
-## Obsługa `nginx` i `django_unicorn`
+## Obsługa `nginx` i `gunicorn_django`
 
-`nginx` - Serwer HTTP/Proxy TODO: Nie musialem go restartować więc nie wiem  
+`nginx` - Serwer HTTP/Proxy: `sudo service nxinx {restart|whatever_you_want}`
 `gunicorn` - Serwer aplikacji. Uruchamianie: `sudo ./etc/init.d/zapisy_gunicorn (start|stop|restart)`. Wymaga restartu po zmianie plików aplikacji.
