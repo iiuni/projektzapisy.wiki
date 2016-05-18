@@ -34,5 +34,6 @@ czy to nie powoduje, że po zamknięciu zapisów ludzie są wciągani z kolejki 
 ***
 
 pytania do ASm:
+
 1. **Czy ktoś używa wiadomości pod wydarzeniami (sprawa maili)**  
 Odpowiedź była niejasna - dla niektórych wydarzeń fajnie by było.
