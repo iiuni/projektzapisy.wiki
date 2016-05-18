@@ -20,7 +20,6 @@ _ODP: Nie wiem. Wydaje mi sie, że to pojawiło się w czasie uruchamiania modu�
 6. **Ponawiam pytanie o to co zrobił Filip rok temu (kształtowanie oferty) Pamiętasz może czy z Twojej strony ta funkcjonalność jest dobrze zrobiona? (tj. czy Filip pokazywał Ci jak to działa i zostało to jakoś zaakceptowane)? Student się temu przyjrzał, zrobił demo: https://v.usetapes.com/azySy3EGq6 Wyłapał jakieś bugi i je naprawiał.**  
 _ODP: Wtedy ją zaakceptowałam, ale ponieważ nie doszło do wrzucenia na serwer i przetestowania w czasie tworzenia oferty, wieć prawd. miałabym wiele uwag, ale do nich nie doszło. Sorry, ale nie mam notatek ze specyfikacji itp. Być może jest to w dokumentacji Filipa. Jeśli takowa jest, to może mi podeslij._
 
-
 ***
 
 pytania do Maćka:
@@ -32,5 +31,6 @@ czy to nie powoduje, że po zamknięciu zapisów ludzie są wciągani z kolejki 
 - czy można usunąć sale z podkreśleniami
 - czy maile o T0 były automatyczne
 
+***
 pytania do ASm:
 - czy ktoś używa wiadomości pod wydarzeniami (sprawa maili)
