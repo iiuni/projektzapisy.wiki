@@ -32,5 +32,7 @@ czy to nie powoduje, że po zamknięciu zapisów ludzie są wciągani z kolejki 
 - czy maile o T0 były automatyczne
 
 ***
+
 pytania do ASm:
-- czy ktoś używa wiadomości pod wydarzeniami (sprawa maili)
+1. **Czy ktoś używa wiadomości pod wydarzeniami (sprawa maili)**  
+Odpowiedź była niejasna - dla niektórych wydarzeń fajnie by było.
