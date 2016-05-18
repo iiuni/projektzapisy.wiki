@@ -1,9 +1,27 @@
 pytania do Przemki:
-- czy jest data po której nie zmieniają się terminy zajęć grup.
-- import planu z panelu Admina - czy działa(ł)?
-- początek i koniec korekty w adminie - nadmiarowe pola?
-- jak co roku dodawani są studenci?
 
+1. W panelu administratora jest możliwość import-u planu semestru z sekretariatu (screenshot import_planu.png). Czy to działa/kiedykolwiek działało?
+ODP: Wydaje mi się, że z raz zadziałało, ale ostatnio Maciek twierdził, że nie mam co próbować, bo i tak coś tam musi wygenerować/zrobić. Ten plik generalnie trafiał do mnie, trochę przerabiałam format i dopiero wtedy trafiał do sekretariatu do układania planu zajęć, bo cały czas coś się nie zgadzało z formatem. Jak będzie poprawiany, to odszukam swoje wnioski/uwagi ad. formatowanie - może wreszcie będzie to robione automatycznie.
+
+2. W ustawieniach głosowania jest za dużo dat odnośnie korekty. Rozumiem, że któraś z par dat jest niepotrzebna? Ale która? Rozumiesz coś z tego? (screenshot korekta.png)
+ODP: Niestety, nie wiem, jakie są ograniczenia w korektach - czy można ograniczyć studentom głosy tylko do przedmiotów z danego semestru. Jeśli tak, to ma sens odzielnie korekta zimowa i letnia. Jeśli nie, to pierwsza korekta jest praktycznie całoroczna, a druga letnia. Nie wiem, jak jest w rzeczywistości i czy nazwy odpowiadają wyżej opisanym domniemaniom.
+
+3. W jaki sposób dodawani są studenci pierwszego roku do systemu zapisów?
+ODP: Studentów pierwszego roku wgrywał Maciek. Dostawał od Michała Różańskiego chyba (czyli informatyka wydziałowego) plik z dziekanatu z nadanymi już numerami indeksów i zakładał konta. Nie wiem, czy kwestie ponownie rekrutujących się studentów rozstrzygał ręcznie.
+Studentom 2-go stopnia czasami ręcznie wstawialiśmy ECTS-y, bo z definicji mieli 180 (lic) i 210 (inż.)
+Nie wiem też w jakim trybie i kiedy "skreślał" studentów, tzn. ustawiał ich jako nieaktywnych. Wiem natomiast, że nie było z tym pospiechu i studenci dość długo nam "zalegali", ale nie było z tego tytułu kłopotów.
+
+4. Czy jest jakaś data, po której można uznać, że terminy grup się nie zmieniają? Chodzi o to, że teraz aby przedmioty pojawiały się w planie zajęć i zajętości sal w wydarzeniach administrator musi uruchomić specjalną komendę. Czy jednak dopuszczamy możliwość, że w trakcie semestru są jakieś zmiany?
+ODP: Niestety, do zmian w trakcie semestru może dochodzić. Można przyjąć, że po 2 tygodniach od rozpoczęcia zajęć jest to bardzo bardzo sporadyczne.
+
+5. Czy wiesz może dlaczego sale mają duplikaty z podkreśleniami, np. sala "110_". Wygląda na to, że odbywają się w nich zajęcia nawet w tym semestrze. Nie można ich jednak rezerwować w wydarzeniach. O co tutaj może chodzić?
+ODP: Nie wiem. Wydaje mi sie, że to pojawiło się w czasie uruchamiania modułu rezerwacji sal i Maciek coś mi wspominał, że jakieś duplikaty się porobiły. Generalnie ostatnio starałam się z tych numerów z podkreslnikami nie korzystać, ale nie wiem, jak Pani Ania. Więc generalnie nie wiem, czy można je wyrzucić ze sposu sal i nic się nie stanie.
+
+6. Ponawiam pytanie o to co zrobił Filip rok temu (kształtowanie oferty) Pamiętasz może czy z Twojej strony ta funkcjonalność jest dobrze zrobiona? (tj. czy Filip pokazywał Ci jak to działa i zostało to jakoś zaakceptowane)? Student się temu przyjrzał, zrobił demo: https://v.usetapes.com/azySy3EGq6 Wyłapał jakieś bugi i je naprawiał.
+ODP: Wtedy ją zaakceptowałam, ale ponieważ nie doszło do wrzucenia na serwer i przetestowania w czasie tworzenia oferty, wieć prawd. miałabym wiele uwag, ale do nich nie doszło. Sorry, ale nie mam notatek ze specyfikacji itp. Być może jest to w dokumentacji Filipa. Jeśli takowa jest, to może mi podeslij.
+
+
+***
 
 pytania do Maćka:
 - hot fix (kolejki) (https://github.com/lewymati/projektzapisy/commit/d2175bac2b05abd80b7a65b8cd2f39e112411d59)
