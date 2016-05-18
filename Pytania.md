@@ -1,6 +1,7 @@
 pytania do Przemki:
 
 1. **W panelu administratora jest możliwość import-u planu semestru z sekretariatu (screenshot import_planu.png). Czy to działa/kiedykolwiek działało?**
+
 _ODP: Wydaje mi się, że z raz zadziałało, ale ostatnio Maciek twierdził, że nie mam co próbować, bo i tak coś tam musi wygenerować/zrobić. Ten plik generalnie trafiał do mnie, trochę przerabiałam format i dopiero wtedy trafiał do sekretariatu do układania planu zajęć, bo cały czas coś się nie zgadzało z formatem. Jak będzie poprawiany, to odszukam swoje wnioski/uwagi ad. formatowanie - może wreszcie będzie to robione automatycznie._
 
 2. W ustawieniach głosowania jest za dużo dat odnośnie korekty. Rozumiem, że któraś z par dat jest niepotrzebna? Ale która? Rozumiesz coś z tego? (screenshot korekta.png)
