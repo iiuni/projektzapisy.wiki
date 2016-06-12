@@ -1,6 +1,6 @@
 ## Wstęp
 
-Do importowania nowego planu w _Projekcie Zapisy_ używany jest skrypt
+Do importowania nowego planu w Systemie Zapisów używany jest skrypt
 `scheduleimport.py`, zlokalizowany w folderze _scripts_ w katalogu głównym aplikacji. 
 Dodaje on do bazy danych grupy wraz z terminami dla kursów nowego semestru, czytając i parsując odpowiednio sformatowany plik tekstowy z planem.
 
