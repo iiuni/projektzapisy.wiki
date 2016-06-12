@@ -55,5 +55,5 @@ Test uruchamia się poniższym poleceniem z katalogu głównego aplikacji:
 `xvfb-run python manage.py test test_app.NewSemesterTests`
 
 ### Ważna uwaga
-Niestety, z winy Selenium, może się zdarzyć, że test się wywali w trakcie działania, chociaż wszystko jest w porządku. Jest to spowodowane tym, że przy wczytywaniu strony Selenium może próbować szukać elementów, które się jeszcze nie załadowały. Zwykle rzucany jest wtedy wyjątek o tym, że pewien element nie istnieje. W takiej sytuacji warto uruchomić test ponownie.
+Niestety, z winy Selenium może się zdarzyć, że test się wywali w trakcie działania, chociaż wszystko jest w porządku. Jest to spowodowane tym, że przy wczytywaniu strony Selenium może próbować szukać elementów, które się jeszcze nie załadowały. Zwykle rzucany jest wtedy wyjątek o tym, że pewien element nie istnieje. W takiej sytuacji warto uruchomić test ponownie.
 
