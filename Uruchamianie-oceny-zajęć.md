@@ -8,7 +8,10 @@ W obecnej wersji _Zapisów_ do uruchomienia oceny zajęć wymagane jest ręczne 
 4. Z menu wybrać `Ocena zajęć`, a następnie z podmenu `Wygeneruj klucze`
 5. Z podmenu wybrać `Otwórz ocenę`, a następnie wyłączyć ocenę zajęć z ubiegłego semestru
 6. Z podmenu wybrać `Otwórz ocenę`, a następnie włączyć ocenę zajęć dla obecnego semestru
-
+Alternatywnie
+1. ./manage.py create_polls
+2. ./manage.py create_keys
+3. Otworzyć ocenę w adminie
 ## Uwaga
 Jeśli klucze zostaną wygenerowane więcej niż raz, nie będzie można ich pobrać! W takiej sytuacji należy usunąć powtórzone wpisy z bazy danych i wygenerować klucze ponownie. SQLe do usuwania tych wpisów:
 ```
