@@ -10,7 +10,7 @@ W obecnej wersji _Zapisów_ do uruchomienia oceny zajęć wymagane jest ręczne 
 6. Z podmenu wybrać `Otwórz ocenę`, a następnie włączyć ocenę zajęć dla obecnego semestru
 
 ## Uwaga
-Jeśli wygeneruje się klucze dwa razy nie będzie można ich pobrać. W takiej sytuacji należy usunąć powtórzone wpisy z bazy danych i wygenerować klucze ponownie. SQLe do usuwania tych wpisów:
+Jeśli klucze zostaną wygenerowane więcej niż raz, nie będzie można ich pobrać! W takiej sytuacji należy usunąć powtórzone wpisy z bazy danych i wygenerować klucze ponownie. SQLe do usuwania tych wpisów:
 ```
     delete from ticket_create_publickey where poll_id in (select poll_id from ticket_create_publickey group by (poll_id) having count(*) > 1);
     delete from ticket_create_privatekey where poll_id in (select poll_id from ticket_create_privatekey group by (poll_id) having count(*) > 1);
