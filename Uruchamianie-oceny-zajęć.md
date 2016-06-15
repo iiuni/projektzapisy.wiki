@@ -14,6 +14,7 @@ Alternatywnie
 1. ./manage.py create_polls
 2. ./manage.py create_keys
 3. Otworzyć ocenę w adminie
+
 ## Uwaga
 Jeśli klucze zostaną wygenerowane więcej niż raz, nie będzie można ich pobrać! W takiej sytuacji należy usunąć powtórzone wpisy z bazy danych i wygenerować klucze ponownie. SQLe do usuwania tych wpisów:
 ```
