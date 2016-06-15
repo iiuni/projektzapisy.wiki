@@ -15,7 +15,7 @@ Alternatywnie
 2. ./manage.py create_keys
 3. Otworzyć ocenę w adminie
 
-## Uwaga
+## Uwagi
 Jeśli klucze zostaną wygenerowane więcej niż raz, nie będzie można ich pobrać! W takiej sytuacji należy usunąć powtórzone wpisy z bazy danych i wygenerować klucze ponownie. SQLe do usuwania tych wpisów:
 ```
     delete from ticket_create_publickey where poll_id in (select poll_id from ticket_create_publickey group by (poll_id) having count(*) > 1);
