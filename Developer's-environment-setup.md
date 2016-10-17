@@ -12,7 +12,7 @@ The whole system is based on Django (now it's version 1.4.2) and PostgreSQL (ver
 ## Setup environment
 
 1. Install VirtualBox and Vagrant.
-2. Clone this repository ( https://github.com/lewymati/projektzapisy ). It's directory will be shared with the virtual machine. Let's call it *project directory*. The root directory of Django application — `zapisy` — will be called *app directory*.
+2. Clone this repository ( https://github.com/lewymati/projektzapisy ). It's directory will be shared with the virtual machine. Let's call it *project directory*. The root directory of Django application — `zapisy` — will be called **app directory**.
 3. Run `vagrant up` inside *project directory*.
 4. Copy database dump (`.sql` file, not `.sql.gz`) into _project directory_.
 
@@ -20,10 +20,10 @@ The whole system is based on Django (now it's version 1.4.2) and PostgreSQL (ver
 
 1. SSH into your virtual machine (run `vagrant ssh` in _project directory_).
 2. Go to `/vagrant` — if you run `ls` here, you will see the directories shared with your OS. You should be able to access the _app directory_ from here.
-3. Go to *app direcotry* and run `get-settings`. It will copy `settings_local.py` file which overrides some of project's default settings like database connection information and `DEBUG` mode.
+3. Go to **app direcotry** (`/vagrant/zapisy`) and run `get-settings`. It will copy `settings_local.py` file which overrides some of project's default settings like database connection information and `DEBUG` mode.
 4. If your database dump file name is `a_dump_20160301.sql` run `load-database` and go to point 6. otherwise go to point 5.
 5. Import DB dump by running `sudo su - postgres -c "psql -f <absolute_path_to_dump> fereol"`.
-6. Change password for one of the admin users, eg. `user_19`. You can do it by running `python manage.py changepassword user_19` inside _app directory_.
+6. Change password for one of the admin users, eg. `user_19`. You can do it by running `python manage.py changepassword user_19` inside **app directory**.
 
 ## Running the server
 
