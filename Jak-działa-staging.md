@@ -10,7 +10,7 @@ password: naprawcietemigracje
 
 ## Logowanie
 
-W terminalu `ssh all@156.17.4.42`. Hasło `JanuszKorwinMikke2016`
+W terminalu `ssh all@156.17.4.42`. Hasło `stagingRSZ16`
 
 ## Cykl pracy z `git`
 
