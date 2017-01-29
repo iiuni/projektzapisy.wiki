@@ -55,20 +55,18 @@ Test uruchamia się poniższym poleceniem z katalogu głównego aplikacji:
 `xvfb-run python manage.py test test_app.NewSemesterTests`
 
 Do działania potrzebne są:
-`
-pip install selenium==2.53.6
 
-firefox w wersji 45
-http://www.askmetutorials.com/2016/03/install-firefox-45-on-ubuntu-1510-1404.html
-sudo apt-get install xvfb
+	pip install selenium==2.53.6
 
-geckodriver
-http://askubuntu.com/questions/870530/how-to-install-geckodriver-in-ubuntu
-askubuntu.com
+	firefox w wersji 45
+	http://www.askmetutorials.com/2016/03/install-firefox-45-on-ubuntu-1510-1404.html
+	sudo apt-get install xvfb
 
-sudo apt-get install xvfb
-`
+	geckodriver
+	http://askubuntu.com/questions/870530/how-to-install-geckodriver-in-ubuntu
+	askubuntu.com
 
+	sudo apt-get install xvfb
 
 
 ### Ważna uwaga
