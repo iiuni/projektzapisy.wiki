@@ -54,6 +54,23 @@ Test uruchamia się poniższym poleceniem z katalogu głównego aplikacji:
 
 `xvfb-run python manage.py test test_app.NewSemesterTests`
 
+Do działania potrzebne są:
+`
+pip install selenium==2.53.6
+
+firefox w wersji 45
+http://www.askmetutorials.com/2016/03/install-firefox-45-on-ubuntu-1510-1404.html
+sudo apt-get install xvfb
+
+geckodriver
+http://askubuntu.com/questions/870530/how-to-install-geckodriver-in-ubuntu
+askubuntu.com
+
+sudo apt-get install xvfb
+`
+
+
+
 ### Ważna uwaga
 Niestety, z winy Selenium może się zdarzyć, że test się wywali w trakcie działania, chociaż wszystko jest w porządku. Jest to spowodowane tym, że przy wczytywaniu strony Selenium może próbować szukać elementów, które się jeszcze nie załadowały. Zwykle rzucany jest wtedy wyjątek o tym, że pewien element nie istnieje. W takiej sytuacji warto uruchomić test ponownie.
 
