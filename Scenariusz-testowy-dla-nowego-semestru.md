@@ -52,7 +52,7 @@ Tworzymy przykładowy plik z punktami ects do zaimportowania (zgodny z formatem 
 Przed rozpoczęciem testu należy upewnić się, że ma się zainstalowany pakiet `xvfb`.  
 Test uruchamia się poniższym poleceniem z katalogu głównego aplikacji:  
 
-`xvfb-run python manage.py test test_app.NewSemesterTests`
+`xvfb-run python manage.py test test_app --nomigrations`
 
 Do działania potrzebne są:
 
