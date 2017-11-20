@@ -75,7 +75,7 @@ Kompilację uruchamia się skryptami zdefniowanymi w `package.json`. Dostępne s
 Dostępny jest skrypt, który naraz odpala `manage.py runserver` i `npm run devw`. Jest to `run.py` w głównym katalogu, zaliasowany na `runserver`.
 
 ## Integracja z Django
-(W zasadzie) nie korzystamy z Djangowego systemu staticfiles. Zamiast tego w folderach aplikacji Djangowych mamy wydzielony specjalny folder na assety (nie `static`), a Webpack znajduje je sobie i kompiluje. Integrację zapewnia paczka [`django-webpack-loader`](https://github.com/ezhome/django-webpack-loader). Korzystanie z niej jest proste: musimy najpierw załadować zdefiniowany przez nią template tag: `{% load render_bundle from webpack_loader %}`. Następnie wrzucamy bundle w następujący sposób: `{% render_bundle "news-testBundle" %}`. Ten tag wygeneruje tagi `<script>` i `<style>`, które wczytają nasze skompilowane assety.
+(W zasadzie) nie korzystamy z Djangowego systemu staticfiles. Zamiast tego w folderach aplikacji trzymamy foldery `assets`, a Webpack znajduje je sobie i kompiluje, tak jak opisano powyżej. Integrację zapewnia paczka [`django-webpack-loader`](https://github.com/ezhome/django-webpack-loader). Korzystanie z niej jest proste: musimy najpierw załadować zdefiniowany przez nią template tag: `{% load render_bundle from webpack_loader %}`. Następnie wrzucamy bundle w następujący sposób: `{% render_bundle "news-testBundle" %}`. Ten tag wygeneruje tagi `<script>` i `<style>`, które wczytają nasze skompilowane assety.
 
 **(Nie tak ważny) szczegół techniczny**: Django ma wpisane `compiled_assets` w ustawieniu `STATICFILES_DIRS`. Chodzi o to, by:
 1. Przy `DEBUG = True` serwer developmentowy serwował pliki z tego katalogu
