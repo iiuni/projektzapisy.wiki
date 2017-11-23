@@ -13,8 +13,8 @@ Obecna konfiguracja vagranta zawiera wszystkie potrzebne zależności. Jeżeli p
 Po zainstalowaniu wszystkich zależności w systemie pozostaje jeszcze zainstalowanie paczek Node'owych. Przejdź w tym celu do głównego katalogu aplikacji (tam, gdzie znajduje się `manage.py`) i uruchom `npm i`.
 
 **UWAGA:** Na Windowsie są problemy wynikające z braku wsparcia dla linków w systemie plików wewnątrz Vagranta (na linuxie). Rozwiązanie:
-* `npm i` _z poziomu Windowsa_ (potrzebne Node.js zainstalowane na Windowsie; użyj wersji 9.x)
-* `npm i node-sass --no-bin-links` _z poziomu Linuxa/Vagranta_ - jeżeli wyskoczą błędy, nie przejmujemy się
+1. `npm i` _z poziomu Windowsa_ (potrzebne Node.js zainstalowane na Windowsie; użyj wersji 9.x)
+2. `npm i node-sass --no-bin-links` _z poziomu Linuxa/Vagranta_ - jeżeli wyskoczą błędy, nie przejmujemy się
 Potem powinno dać się już uruchamiać Webpacka wewnątrz Vagranta.
 
 ## Szczegóły
