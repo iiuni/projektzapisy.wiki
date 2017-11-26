@@ -12,7 +12,7 @@ The whole system is based on Django (now it's version 1.8.18) and PostgreSQL (ve
 ## Setup environment
 
 1. Install VirtualBox and Vagrant.
-2. Clone this repository ( https://github.com/lewymati/projektzapisy ). It's directory will be shared with the virtual machine. Let's call it *project directory*. The root directory of Django application — `zapisy` — will be called **app directory**.
+2. Clone this repository ( https://github.com/lewymati/projektzapisy ). It's directory will be shared with the virtual machine. Let's call it **project directory**. The root directory of Django application — `zapisy` — will be called **app directory**.
 3. Run `vagrant up` inside *project directory*.
 4. Copy database dump (`.sql` file, not `.sql.gz`) into _project directory_.
 
