@@ -2,7 +2,7 @@
 
 The whole setup is based on VirtualBox virtual machine wrapped on a high level with Vagrant. We are using setup provided by [@florczakraf](https://github.com/florczakraf).
 
-The whole system is based on Django (now it's version 1.8.18) and PostgreSQL (ver. 9.5).
+The whole system is based on Django (now it's version 1.10.8) and PostgreSQL (ver. 9.5).
 
 ## You will need
 
@@ -34,7 +34,8 @@ The whole system is based on Django (now it's version 1.8.18) and PostgreSQL (ve
 
 ## Worth noting
 
- * You can turn off the virtual machine by running `vagrant halt` inside the _project directory_ (when you're outside VM)
+* You can quit the VM with `exit` command.
+* You can safely turn off the virtual machine by running `vagrant halt` inside the _project directory_ (when you're outside the VM).
 
 # Troubleshooting
 
