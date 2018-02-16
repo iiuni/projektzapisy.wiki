@@ -44,7 +44,7 @@ TypeScript nie wspiera natywnych bibliotek js - potrzebne są do nich typy. Do t
 Stopień skomplikowania danych/modelu/dostępu
 Zalecane jest podzielenie danych zgodnie z poniższym diagramem oraz ustawienie cache, który będzie je przechowywał. W przeciwnym przypadku aplikacji grozi znaczny spadek wydajności.
 
-![](https://ibb.co/jkLiO7)
+![](https://image.ibb.co/e0q6bS/Screen_Shot_2018_02_16_at_23_48_44.png)
 
 # Bootstrap Upgrade
 
