@@ -28,6 +28,7 @@ https://github.com/iiuni/projektzapisy-kitchen/blob/master/fabfile.py
 3) Uruchomić `fab staging deploy`
 
 Jeśli wszystko pójdzie dobrze, w kanale `bugs` na slacku powinno pojawić się powiadomienie o deploy-u.
+Kod aplikacji można znaleźć w folderze $~/projektzapisy/current/$
 
 ## Virtualenv
 
