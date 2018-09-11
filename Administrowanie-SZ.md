@@ -1,5 +1,19 @@
 W tej notatce zebrane są opisy wykonywania poszczególnych czynności administracyjnych.
 
+## Import planu z aplikacji do układania planu (scheduler)
+Aby wykonać import planu należy uruchomić skrypt:
+`./manage.py import_schedule url_assignments url_schedule`
+Te url-e to odpowiednie linki z scheduler-a do przydziałów i ukończonego planu.
+
+Zaleca się najpierw uruchomienie skryptu bez zapisywania danych poprzez użycie opcji `--dry-run`. Prawdopodobnie pojawią się błędy (brakujący prowadzący itd).
+
+Po naprawieniu powyższych błędów, skrypt prawdopodobnie wysypie się z błędem:
+CommandError: Course <jakiś kurs> does not exist! Check your input file.
+Oznacza to, że edycje przedmiotów nie zostały utworzone. Można je utworzyć automatycznie opcją `--create_courses` (niestety nie działa ona z opcją `--dry-run`, zaleca się uruchomić to najpierw lokalnie).
+
+Więcej pomocy:
+`./manage.py import_schedule -h`
+
 ## Import danych studentów z USOS
 Przed rozpoczęciem semestru trzeba zaimportować dane o studentach: uaktualnić punkty ECTS, informacje o zaliczonych L-kach oraz dodać nowych studentów.
 
