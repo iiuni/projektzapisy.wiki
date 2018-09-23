@@ -3,7 +3,7 @@ W tej notatce zebrane są opisy wykonywania poszczególnych czynności administr
 ## Przygotowanie przed semestrem:
 1) [Import planu](#import-planu)
 2) [Import studentów z USOS](#import-danych-studentów-z-usos)
-3) [Generowanie czasów T0](#generowanie-czasow-t0)
+3) [Generowanie czasów T0](#generowanie-czasów-t0)
 4) [Odświeżenie pomocniczej tabeli do limitu ECTS](#odświeżenie-pomocniczej-tabeli-do-limitu-ects)
 
 ## Import planu
