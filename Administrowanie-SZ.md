@@ -1,12 +1,12 @@
 W tej notatce zebrane są opisy wykonywania poszczególnych czynności administracyjnych.
 
 ## Przygotowanie przed semestrem:
-1) Import planu
+1) Import planu(#import-planu)
 2) Import studentów z USOS
 3) Generowanie czasów T0
 4) Odświeżenie pomocniczej tabeli do limitu ECTS
 
-## Import planu z aplikacji do układania planu (scheduler)
+## Import planu
 Aby wykonać import planu należy uruchomić skrypt:
 `./manage.py import_schedule url_assignments url_schedule`
 Te url-e to odpowiednie linki z scheduler-a do przydziałów i ukończonego planu.
