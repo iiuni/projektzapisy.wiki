@@ -1,5 +1,11 @@
 W tej notatce zebrane są opisy wykonywania poszczególnych czynności administracyjnych.
 
+## Przygotowanie przed semestrem:
+1) Import planu
+2) Import studentów z USOS
+3) Generowanie czasów T0
+4) Odświeżenie pomocniczej tabeli do limitu ECTS
+
 ## Import planu z aplikacji do układania planu (scheduler)
 Aby wykonać import planu należy uruchomić skrypt:
 `./manage.py import_schedule url_assignments url_schedule`
@@ -23,3 +29,13 @@ Administrator USOS dostarcza plik csv w formacie:
 Wystarczy tylko zmodyfikować ścieżkę do pliku csv w skrypcie `usosimport` (zmienna `IMPORT_FILE`) oraz uruchomić skrypt komendą `./manage.py runscript usosimport`. Aby uruchomić skrypt bez zapisywania zmian, trzeba zmodyfikować ustawić zmienną `DEBUG=TRUE` w skrypcie.
 
 Skrypt najpierw zdezaktywuje wszystkich studentów, a następnie uaktualni informacje o każdym studencie z pliku oraz ponownie go aktywuje. Jeśli studenta nie było w SZ, a był na liście, utworzone zostanie dla niego konto.
+
+## Generowanie czasów T0
+`SELECT users_openingtimesview_refresh_for_semester(340);`
+(liczba oznacza id semestru)
+
+## Odświeżenie punktów ECTS
+`delete from courses_studentpointsview csp;`
+`insert into courses_studentpointsview
+SELECT * FROM student_course_points_unmaterialized scp;`
+(może to potrwać kilka minut)
