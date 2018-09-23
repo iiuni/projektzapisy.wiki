@@ -1,10 +1,10 @@
 W tej notatce zebrane są opisy wykonywania poszczególnych czynności administracyjnych.
 
 ## Przygotowanie przed semestrem:
-1) [Import planu](#Import-planu)
-2) Import studentów z USOS
-3) Generowanie czasów T0
-4) Odświeżenie pomocniczej tabeli do limitu ECTS
+1) [Import planu](#import-planu)
+2) [Import studentów z USOS](#import-danych-studentów-z-usos)
+3) [Generowanie czasów T0](#generowanie-czasow-t0)
+4) [Odświeżenie pomocniczej tabeli do limitu ECTS](#odświeżenie-pomocniczej-tabeli-do-limitu-ects)
 
 ## Import planu
 Aby wykonać import planu należy uruchomić skrypt:
@@ -34,7 +34,7 @@ Skrypt najpierw zdezaktywuje wszystkich studentów, a następnie uaktualni infor
 `SELECT users_openingtimesview_refresh_for_semester(340);`
 (liczba oznacza id semestru)
 
-## Odświeżenie punktów ECTS
+## Odświeżenie pomocniczej tabeli do limitu ECTS
 `delete from courses_studentpointsview csp;`
 `insert into courses_studentpointsview
 SELECT * FROM student_course_points_unmaterialized scp;`
