@@ -1,7 +1,7 @@
 W tej notatce zebrane są opisy wykonywania poszczególnych czynności administracyjnych.
 
 ## Przygotowanie przed semestrem:
-1) Import planu(#import-planu)
+1) [Import planu](#Import-planu)
 2) Import studentów z USOS
 3) Generowanie czasów T0
 4) Odświeżenie pomocniczej tabeli do limitu ECTS
