@@ -8,7 +8,7 @@ The whole system is based on Django (now it's version 1.11.9) and PostgreSQL (ve
 
 1. Install VirtualBox and Vagrant.
 2. Clone this repository ( https://github.com/iiuni/projektzapisy ). Its directory will be shared with the virtual machine. Let's call it **project directory**. The root directory of Django application — `zapisy` — will be called **app directory**.
-3. Run `vagrant up` inside *project directory*. **WARNING**: if you're using Windows, you need to do this with administrative rights or you will encounter errors: `error An unexpected error occurred: "EPROTO: protocol error, symlink ..."
+3. Run `vagrant up` inside *project directory*. **WARNING**: if you're using Windows, you need to do this with administrative rights or you will encounter errors: `error An unexpected error occurred: "EPROTO: protocol error, symlink ..."`
 
 ## Project setup
 
