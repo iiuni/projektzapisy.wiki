@@ -1,4 +1,4 @@
-## What do we use
+## What we use
 
 The whole setup is based on VirtualBox virtual machine wrapped on a high level with Vagrant. We are using setup provided by [@florczakraf](https://github.com/florczakraf).
 
