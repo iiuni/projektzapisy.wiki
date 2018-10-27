@@ -14,6 +14,7 @@ Obecna konfiguracja vagranta zawiera wszystkie potrzebne zależności. Jeżeli T
 Żadna dalsza konfiguracja nie jest wymagana.
 
 **UWAGA dla użytkowników Windowsa:**
+
 TL;DR: Uruchamiaj polecenie `vagrant up` z uprawnieniami administratora; inaczej spotkasz się z błędami:
 ```
 error An unexpected error occurred: "EPROTO: protocol error, symlink '...' -> '/vagrant/zapisy/node_modules/...'".
