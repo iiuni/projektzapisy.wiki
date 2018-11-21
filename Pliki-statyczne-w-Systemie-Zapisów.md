@@ -1,5 +1,5 @@
 ## Overview
-W Zapisach korzystamy z TypeScriptu i less/sass + frontendowych frameworków jak vue.js czy React. Kompilacja assetów do formatu nadającego się dla przeglądarki (JS zminifikowany i złożony do jednego pliku, less/sass -> CSS) odbywa się przy użyciu [Webpacka](http://webpack.github.io/). Webpack odpalany jest w ramach [node.js](http://nodejs.org/), wersja 9. Dzięki temu procesowi:
+W Zapisach korzystamy z TypeScriptu i less/sass + frontendowych frameworków jak vue.js czy React. Kompilacja assetów do formatu nadającego się dla przeglądarki (JS zminifikowany i złożony do jednego pliku, less/sass -> CSS) odbywa się przy użyciu [Webpacka](http://webpack.github.io/). Webpack odpalany jest w ramach [node.js](http://nodejs.org/). Dzięki temu procesowi:
 1. Możemy korzystać z technologii przyjemniejszych niż te natywnie dostępne w przeglądarkach (czysty ES6/CSS)
 2. Nie trzeba się nadmiernie przejmować przy używaniu nowych technologii; wszystkie cztery nowoczesne przegląradki (Edge, Safari, Chrome, FF) powinny sobie radzić z naszym frontowym kodem spokojnie do kilku wersji wstecz. Jeżeli nie używa się nadmiernie zaawansowanych feature'ów (WebSockety czy WebWorkery) jest spora szansa, że uda się również na IE 10/11.
 
