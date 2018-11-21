@@ -109,8 +109,8 @@ Kompilację uruchamia się skryptami zdefniowanymi w `package.json`. Dostępne s
 * `yarn devw` - uruchom w trybie developerskim (nie minifikuje, wrzuca sourcemapy, itd) i watchuj pliki (automatyczna rekompilacja przy zmianach; efekt po odświeżeniu strony)
 * `yarn dev` - jak wyżej, ale bez watcha (proces zakańcza się po przetworzeniu plików)
 * `yarn build` - zbuduj projekt przy ustawieniach produkcyjnych (bez sourcemap, skrypty i style zminifikowane, zoptymalizowane itd)
-Dostępny jest skrypt, który naraz odpala `manage.py runserver` i `yarn devw`. Jest to `run.py` w głównym katalogu, zaliasowany na `run`, i tego rozwiązania
-należy używać do zastosowań developerskich: `run server`.
+
+Skrypt `run.py` w głównym katalogu odpala serwer developerski Django oraz Webpacka w trybie `devw` jak powyżej; tego rozwiązania należy używać przy normalnym developmencie (`run.py` jest zaliasowany na `run` w shellu, wystarczy zatem `run server`).
 
 **(Nie tak ważny) szczegół techniczny**: Django ma wpisane `compiled_assets` w ustawieniu `STATICFILES_DIRS`. Chodzi o to, by:
 1. Przy `DEBUG = True` serwer developmentowy serwował pliki z tego katalogu
