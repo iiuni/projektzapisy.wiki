@@ -24,7 +24,7 @@ The whole system is based on Django (now it's version 1.11.9) and PostgreSQL (ve
 2. Run `run server`. This will run the Django development server and compile all frontend assets with Webpack.
 Builds are incremental, so when you first run it you will need to wait around 30 seconds; subsequent builds are much
 faster as they only rebuild files that have changed
-3. Now you can launch `localhost:8002` in your web browser. :+1: 
+3. Now you can launch `localhost:8000` in your web browser. :+1: 
 
 ## Worth noting
 
