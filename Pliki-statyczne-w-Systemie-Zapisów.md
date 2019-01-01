@@ -13,25 +13,6 @@ Nazwa "pliki statyczne", choć rozpowszechniona w Django, wydaje się być o tyl
 Obecna konfiguracja vagranta zawiera wszystkie potrzebne zależności. Jeżeli Twoja maszyna wirtualna była postawiona przed ~kwietniem 2018, wykonaj `vagrant provision`. Alternatywa: `vagrant destroy` i `vagrant up`, ale to zajmie około 15 min.
 Żadna dalsza konfiguracja nie jest wymagana.
 
-**UWAGA dla użytkowników Windowsa:**
-
-TL;DR: Uruchamiaj polecenie `vagrant up` z uprawnieniami administratora; inaczej spotkasz się z błędami:
-```
-error An unexpected error occurred: "EPROTO: protocol error, symlink '...' -> '/vagrant/zapisy/node_modules/...'".
-```
-
-Bardziej szczegółowe wyjaśnienie:
-Folder `/vagrant` z poziomu maszyny wirtualnej jest współdzielony z hostem; dzięki temu
-można pracować nad kodem z własnego systemu operacyjnego, a uruchamiać system z wewnątrz
-maszyny wirtualnej. W folderze `/vagrant/zapisy/node_modules` trzymane są moduły Node'owe
-niezbędne do kompilacji Webpackiem. Package managery dla Node'a (`npm`, `yarn` - my korzystamy z yarna)
-dość intensywanie wykorzystują mechanizm symlinków. Windows potrafi emulować symlinki
-we współdzielonych folderach, ale w tym celu wymagane są uprawnienia administratora dla procesu
-maszyny wirtualnej. Więcej poczytać o tej sytuacji można tutaj: https://blog.rudylee.com/2014/10/27/symbolic-links-with-vagrant-windows/
-(Uwaga: autor artykułu jako problem wymienia także limit 255 znaków na ścieżki w Windowsie, ale akurat
-z naszego doświadczenia wynika, że nie jest to istotne ograniczenie; autorzy yarna/npma zaczęli
-spłaszczać ścieżki modułów, by sobie z tym poradzić).
-
 ## Integracja z Django: szybki przegląd
 (W zasadzie) nie korzystamy z Djangowego systemu staticfiles.
 Zamiast tego w folderach aplikacji trzymamy foldery `assets`, a Webpack znajduje je sobie i kompiluje, tak jak opisano powyżej.
