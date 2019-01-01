@@ -2,13 +2,13 @@
 
 The whole setup is based on VirtualBox virtual machine wrapped on a high level with Vagrant. We are using setup provided by [@florczakraf](https://github.com/florczakraf).
 
-The whole system is based on Django (now it's version 1.11.9) and PostgreSQL (ver. 9.5).
+The whole system is based on Django (version 2.0.8) and PostgreSQL (ver. 9.5).
 
 ## Environment setup
 
 1. Install VirtualBox and Vagrant.
 2. Clone this repository ( https://github.com/iiuni/projektzapisy ). Its directory will be shared with the virtual machine. Let's call it **project directory**. The root directory of Django application — `zapisy` — will be called **app directory**.
-3. Run `vagrant up` inside *project directory*. **WARNING**: if you're using Windows, you need to do this with administrative rights or you will encounter errors: `error An unexpected error occurred: "EPROTO: protocol error, symlink ..."`
+3. Run `vagrant up` inside *project directory*.
 
 ## Project setup
 
@@ -28,7 +28,7 @@ faster as they only rebuild files that have changed
 
 ## Worth noting
 
-* You can quit the VM with `exit` command.
+* You can quit the VM with `exit` command (or just CTRL-D)
 * You can safely turn off the virtual machine by running `vagrant halt` inside the _project directory_ (when you're outside the VM).
 
 # Troubleshooting
@@ -43,6 +43,3 @@ For Bash users, add the lines listed below to `~/.bash_profile`. For ZSH users, 
 export LC_ALL=en_US.UTF-8
 export LANG=en_US.UTF-8
 ````
-
-### `EPROTO: Protocol error...` after doing `run server`
-If you're running Windows, be sure to run `vagrant up` from a shell with administrative rights
