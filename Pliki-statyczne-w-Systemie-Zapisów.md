@@ -45,34 +45,46 @@ export default {
 };
 ```
 
-Eksportujemy (jako `default export`) obiekt zawierający klucze `bundles` oraz `rawfiles`.
+Eksportujemy (jako `default export`) obiekt zawierający klucze `bundles` oraz `rawfiles`. Ścieżki podane w obu tych obiektach mogą być absolutne lub relatywne. W tym drugim przypadku zakłada się, że odnoszą się one do folderu o nazwie `assets`, który znajduje się w tym samym katalogu, co plik `asset-defs.ts`. Poniżej podano objaśnienie obu sekcji.
 
 ### `bundles`
-"Bundle" to nic innego jak zbiór plików .ts, .less czy .css. `bundles` to obiekt, w którym kluczami są nazwy bundle'i, zaś wartościami tablice plików składjących się na dany bundle.
-Taki bundle można potem wciągnąć do template'u Django w następujący sposób:
+"Bundle" to nic innego jak zbiór plików .ts, .less czy .css. `bundles` to obiekt, w którym kluczami są nazwy bundle'i, zaś wartościami tablice plików składających się na dany bundle. Do tablicy wystarczy wpisać tylko _entry points_ (punkty wejściowe); wszystkie pliki importowane pośrednio lub bezpośrednio przez jakikolwiek punkt wejściowy zostaną automatycznie dodane do bundle. Do nazwy bundle zostanie dodana z przodu nazwa aplikacji Django, do której ten bundle należy, oraz myślnik (`-`).
+
+Bundle można potem załadować w template .html w następujący sposób:
 1. Należy załadować (oczywiście tylko raz w danym pliku) odpowiedni tag: `{% load render_bundle from webpack_loader %}`
-2. W odpowiednim miejscu w kodzie należy wrzucić bundle'a: `{% render_bundle "testBundle" %}`. W wyniku tego wywołania zostaną wygenerowane HTML-owe tagi
+2. W odpowiednim miejscu w kodzie należy wrzucić bundle'a: `{% render_bundle "<nazwa bundle>" %}`. W wyniku tego wywołania zostaną wygenerowane HTML-owe tagi
 `<script>` oraz `<link>` wciągające odpowiednio skompilowany kod JS oraz CSS. Uwaga: są to standarowe tagi HTML-owe i w związku z tym należy przestrzegać
 normalnych zasad zaciągania plików js/css (wzorcowo powinno się to robić w sekcji `<head>` pliku HTML).
 
+Dla przykładu, w aplikacji myapp, `asset-defs.ts` zdefiniowane jest następująco:
+```
+export default {
+    bundles: { 
+        "some-bundle": ["myscript.ts"]
+    }
+};
+```
+w `myscript.ts`:
+```
+import { memoize } from "lodash";
+import { someUtility } from "./utils.ts";
+```
+Pełna nazwa bundle to `myapp-some-bundle` (to jej należy użyć w template). Należeć do niego będzie zarówno `myscript.ts`, `utils.ts`, jak i kod z `lodash` implementujący funkcję `memoize`. Wystarczy jednak zdefiniować tylko punkt wejściowy/korzeń drzewa zależności. By załączyć skompilowany bundle w template, należy napisać:
+
+```
+{% render_bundle "myapp-some-bundle" %}
+```
+
 ### `rawfiles`
-Pliki, które nie zostaną przepuszczone przez proces kompilacji; zamiast tego zostaną po prostu skopiowane do katalogu wyjściowego. Opcja ta służy do pracy z obrazami czy dokumentami (pdf), a także do integracji ze starym systemem opartym o wspomniany wyżej plugin pipeline. Więcej o tym niżej.
+Pliki, które nie zostaną przepuszczone przez proces kompilacji; zamiast tego zostaną po prostu skopiowane do katalogu wyjściowego. Opcja ta służy do pracy z obrazami czy dokumentami (pdf), a także do integracji ze starym systemem opartym o wspomniany wyżej plugin pipeline (szczegóły na końcu artykułu).
 
-<br>
-Ścieżki podane w obu tych obiektach mogą być absolutne lub relatywne. W tym drugim przypadku zakłada się, że odnoszą się one do folderu o nazwie `assets`, który znajduje się w tym samym katalogu, co plik `asset-defs.ts`.
-
-Struktura plików dla podanej wyżej konfiguracji mogłaby wyglądać tak:
+`rawfiles` zdefiniowane w `asset-defs.ts` zostaną skopiowane do katalogu o nazwie takiej samej, jak ten, który zawiera `asset-defs.ts`, w katalogu wyjściowym. Dla przykładu, przy następującej definicji `asset-defs.ts` w aplikacji `myapp` (folder aplikacji to `apps/myapp`):
 ```
-<zapisy>
-   apps
-      news
-          asset-defs.ts
-          assets
-              file1.ts
-              file2.less
-              raw
-                  file1.jpg
+export default {
+    rawfiles: ["img.jpg", "document.pdf"]
+};
 ```
+w katalogu wyjściowym stworzony zostanie katalog o nazwie `myapp` (bo taka jest nazwa katalogu, który zawiera plik `asset-defs.ts`), i do tego katalogu skopiowane zostaną wszystkie `rawfiles`: `compiled_assets/myapp/img.jpg` oraz `compiled_assets/myapp/document.pdf`. By ich później użyć w template, np. by stworzyć bezpośredni odnośnik, należy skorzystać ze `static`: `{% static "myapp/document.pdf" %}`.
 
 ### Kompilacja
 Podczas kompilacji każdy bundle kompilowany jest do jednego pliku dla każdego typu plików wejściowych. Innymi słowy, pliki .ts należące do jednego bundle'a zostaną skompilowane do jednego pliku .js, zaś pliki .less - do jednego pliku .css. Folderem wyjściowym dla kompilacji jest `compiled_assets` w głównym katalogu projektu. Skompilowane bundle zostaną wrzucone bezpośrednio do tego folderu, zaś rawfiles zostaną wrzucone do folderu o tej samej nazwie jak ten, w którym znajdował się plik `asset-defs.ts`. Innymi słowy, w przypadku opisanym powyżej, plik `file1.jpg` byłby w `compiled_assets/news/file1.jpg` po kompilacji.
