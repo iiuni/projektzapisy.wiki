@@ -40,7 +40,7 @@ export default {
   },
   // opcjonalne
   rawfiles: [
-    "raw/file1.jpg"
+    "file1.jpg"
   ],
 };
 ```
