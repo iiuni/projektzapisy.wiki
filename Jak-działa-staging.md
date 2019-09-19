@@ -5,7 +5,7 @@ W szczególności obydwa serwery są konfigurowane tymi samymi skryptami Chef-a.
 ## Stan serwera
 
 Strony są serwowane przez proxy nginx i gunicorn na maszynie wirtualnej w II (Centrum Obliczeniowe).
-Adres strony głównej to 156.17.4.42 lub https://zapisyuwr.swistak35.com/ (domena Rafała, może przestać działać) 
+Adres strony głównej to 156.17.4.42 lub https://zapisy-staging.ii.uni.wroc.pl/.
 
 ## Logowanie
 
