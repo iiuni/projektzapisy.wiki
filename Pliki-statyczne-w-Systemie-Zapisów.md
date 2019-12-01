@@ -89,7 +89,7 @@ Podczas kompilacji każdy _bundle_ kompilowany jest do jednego pliku dla każdeg
 **WAŻNE:** jak wspominano wcześniej, do nazwy każdego _bundle_ dodawana jest z przodu nazwa folderu, w którym znajdował się jego `asset-defs.ts`. Dla przykładu: aplikacja `news` określa w `asset-defs.ts` _bundle_ o nazwie `main`; jego pełna nazwa, której należy użyć w szablonie, to `news-main`. Zasada ta nie dotyczy _bundle_ zdefiniowanych w pliku `asset-defs.ts` w głównym katalogu.
 
 ### Uruchamianie kompilacji
-Uruchom `run server`. Uruchomi to serwer Django i kompilator assetów naraz. Kompilator assetów automatycznie wykryje wszelkie zmiany i przeprowadzi ponowną kompilację tylko zmienionego kodu, co z reguły trwa nie dłużej, niż 1-2 sekundy.
+Wykonaj polecenie `run server`. Uruchomi to serwer Django i kompilator assetów naraz. Kompilator assetów automatycznie wykryje wszelkie zmiany i przeprowadzi ponowną kompilację tylko zmienionego kodu, co z reguły trwa nie dłużej, niż 1-2 sekundy.
 
 ***
 
