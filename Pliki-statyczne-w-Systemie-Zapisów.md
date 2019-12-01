@@ -13,11 +13,12 @@ Nazwa "pliki statyczne", choć rozpowszechniona w Django, wydaje się być o tyl
 (W zasadzie) nie korzystamy z systemu _staticfiles_ wbudowanego w Django.
 Zamiast tego w folderach aplikacji trzymamy foldery `assets`, a Webpack znajduje je i kompiluje, tak jak opisano powyżej.
 Integrację zapewnia paczka [`django-webpack-loader`](https://github.com/ezhome/django-webpack-loader).
-Korzystanie z niej jest proste: najpierw definiujemy nasze _bundles_ w pliku `asset-defs.ts`;
-następnie musimy załadować zdefiniowany przez nią template tag: `{% load render_bundle from webpack_loader %}`.
-Potem przy jego pomocy wczytujemy bundle w następujący sposób: `{% render_bundle "news-testBundle" %}`.
-Ten tag wygeneruje tagi `<script>` i `<style>`, które wczytają nasze skompilowane _assety_.
-(Szczegółowe wyjaśnienie poniżej)
+Korzystanie z niej jest proste:
+1. definiujemy nasze _bundles_ w pliku `asset-defs.ts` danej aplikacji (dla przykładu - `news`)
+2. w pliku HTML ładujemy zdefiniowany przez nią template tag: `{% load render_bundle from webpack_loader %}`.
+3. przy pomocy taga wczytujemy bundle w następujący sposób: `{% render_bundle "news-testBundle" %}`.
+   Wygenerowane zostaną wówczas tagi `<script>` i `<style>`, które wczytają nasze skompilowane _assety_.
+   (Szczegółowe wyjaśnienie poniżej)
 
 
 ## Szczegóły
