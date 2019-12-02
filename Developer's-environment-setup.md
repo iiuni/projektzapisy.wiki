@@ -16,7 +16,7 @@ The whole system is based on Django (version 2.0.8) and PostgreSQL (ver. 9.5).
 2. Go to `/vagrant` — if you run `ls` here, you will see the directories shared with your OS. You should be able to access the _app directory_ from here.
 3. Execute `mkdir /vagrant/zapisy/logs` - it will create a log directory for you.
 4. Download a database dump from the `db_backups` Slack channel. You will probably need `7z` to decompress it. Save it somewhere in the _root directory_ so that it can be accessed from the virtual machine. Then run `run db load /vagrant/ii_zapisy_dump_dev.sql` (assuming you saved it directly in the _root directory_).
-5. In development database dumps every user has their password set to `pass`. If you need an account with administrative privileges, use `przemka`.
+5. In development database dumps every user has their password set to `pass`. If you need an account with administrative privileges, use `mbiernacka`.
 
 ## Running the server
 
