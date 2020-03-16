@@ -39,3 +39,9 @@ Skrypt najpierw zdezaktywuje wszystkich studentów, a następnie uaktualni infor
 `insert into courses_studentpointsview
 SELECT * FROM student_course_points_unmaterialized scp;`
 (może to potrwać kilka minut)
+
+## Wymiana certyfikatu SSL na nowy
+1. Znajdujesz w otrzymanym archiwum zip dwa pliki *.crt
+1. Sklejasz w jeden plik: `cat nowy_certyfikat.crt posredni_certyfikat.crt >server.crt`
+1. Jako admin skopiuj certyfikat: `sudo cat server.crt >/etc/nginx/server.crt`
+1. Restart nginx, by zaczął używać nowego certyfikatu `sudo systemctl restart nginx`
