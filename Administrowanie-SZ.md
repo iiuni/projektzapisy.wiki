@@ -5,6 +5,7 @@ W tej notatce zebrane są opisy wykonywania poszczególnych czynności administr
 2) [Import studentów z USOS](#import-danych-studentów-z-usos)
 3) [Generowanie czasów T0](#generowanie-czasów-t0)
 4) [Odświeżenie pomocniczej tabeli do limitu ECTS](#odświeżenie-pomocniczej-tabeli-do-limitu-ects)
+5) [Wymiana certyfikatu SSL na nowy](#wymiana-certyfikatu-ssl-na-nowy)
 
 ## Import planu
 Aby wykonać import planu należy uruchomić skrypt:
