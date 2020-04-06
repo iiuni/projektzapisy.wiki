@@ -44,5 +44,5 @@ SELECT * FROM student_course_points_unmaterialized scp;`
 ## Wymiana certyfikatu SSL na nowy
 1. Znajdujesz w otrzymanym archiwum zip dwa pliki *.crt
 1. Sklejasz w jeden plik: `cat nowy_certyfikat.crt posredni_certyfikat.crt >server.crt`
-1. Jako admin skopiuj certyfikat: `sudo cat server.crt >/etc/nginx/server.crt`
+1. Jako admin skopiuj certyfikat: `sudo cat server.crt >/etc/nginx/cert/server.crt`
 1. Restart nginx, by zaczął używać nowego certyfikatu `sudo systemctl restart nginx`
