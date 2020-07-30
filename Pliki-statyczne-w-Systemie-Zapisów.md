@@ -58,7 +58,7 @@ _Bundle_ można potem wczytać w szablonie Django w następujący sposób:
 2. W odpowiednim miejscu w kodzie należy wczytać _bundle_: `{% render_bundle "nazwa_aplikacji-nazwa_bundlea" %}`. W wyniku tego wywołania zostaną wygenerowane tagi HTML
 `<script>` oraz `<link>` wczytujące odpowiednio skompilowany kod JS oraz CSS. Uwaga: są to standarowe tagi HTML i w związku z tym należy przestrzegać normalnych zasad ich umieszczania w kodzie (wzorcowo powinno się to robić w sekcji `<head>` pliku HTML).
 
-Dla przykładu, w aplikacji news, chcemy zadeklarować _bundle_ o nazwie `test-bundle'. Robimy to w pliku `webpack_resources/asset-defs.js` w następujący sposób:
+Dla przykładu, w aplikacji news, chcemy zadeklarować _bundle_ o nazwie `test-bundle`. Robimy to w pliku `webpack_resources/asset-defs.js` w następujący sposób:
 ```
 const path = require("path");
 
