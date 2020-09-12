@@ -28,7 +28,7 @@ VSCode sam z siebie rozumie JavaScript/Typescript — także ten w plikach `.vu
 ```
 yarn && yarn dlx @yarnpkg/pnpify --sdk vscode
 ```
-co instaluje wszystkie zależności JS-owe, i doda odpowiednie ustawienia do `.vscode/settings.json`. Nie jest to jednak konieczne.
+co instaluje wszystkie zależności JS-owe, i doda odpowiednie ustawienia do `.vscode/settings.json`. Można też zastosować _hack_ polegający na ustawieniu _prettierPath_ na jakąś niepoprawną ścieżkę, na przykład `bundled`.
 
 ## Ustawienia edytora
 Mój plik `.vscode/settings.json` wygląda tak (bez komentarzy):
@@ -45,6 +45,7 @@ Mój plik `.vscode/settings.json` wygląda tak (bez komentarzy):
     ".vscode": true,
     "**/venv": true,
     ".yarn": true
-  }
+  },
+  "prettier.prettierPath": "bundled"         // Używa Prettier dołączonego do dodatku prettier-vscode i nie marudzi.
 }
 ```
