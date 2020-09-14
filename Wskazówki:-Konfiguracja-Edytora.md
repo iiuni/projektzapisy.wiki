@@ -4,7 +4,7 @@ Większość pracy odbywa się w folderze `zapisy/`, więc tylko ten folder mam 
 
 ## Rozszerzenia
 
-Mam zainstalowane następujące rozszerzenia: „Python”, „Pyright” (szybki type-checking dla Pythona), „Prettier - Code formatter”, „Vetur” (do pisania komponentów w bibliotece Vue).
+Mam zainstalowane następujące rozszerzenia: „Python”, „Pylance” (Language Server z szybkim type-checking'iem dla Pythona), „Prettier - Code formatter”, „Vetur” (do pisania komponentów w bibliotece Vue).
 
 ## Virtualenv
 
@@ -37,7 +37,7 @@ Mój plik `.vscode/settings.json` wygląda tak (bez komentarzy):
   "python.pythonPath": "venv/bin/python",    // Wskazuje na binarkę Pythona w naszym Virtualenv'ie.
   "python.formatting.provider": "yapf",      // Czym formatować pliki Pythona.
   "python.formatting.yapfArgs": [            // Jak je formatować.
-    "--style={based_on_style: facebook, column_limit 100}"
+    "--style={based_on_style: facebook, column_limit: 100}"
   ],
   "python.linting.flake8Enabled": true,      // Używa flake8 do sprawdzania formatowania. Flake8 jest też używany w naszych testach.
   "python.linting.pylintEnabled": false,
