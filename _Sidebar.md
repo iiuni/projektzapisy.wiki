@@ -1,0 +1,12 @@
+- [**Wiki - Strona główna**](https://github.com/iiuni/projektzapisy/wiki/)
+- **Praca nad kodem**
+  - [Uwijanie gniazdka developera](https://github.com/iiuni/projektzapisy/wiki/Developer's-environment-setup)
+  - [Praca nad front-endem](https://github.com/iiuni/projektzapisy/wiki/Pliki-statyczne-w-Systemie-Zapisów)
+  - [Aplikacje w Systemie](https://github.com/iiuni/projektzapisy/wiki/Opis-aplikacji)
+  - [Wskazówki: Konfiguracja Edytora](https://github.com/iiuni/projektzapisy/wiki/Wskaz%C3%B3wki:-Konfiguracja-Edytora)
+- **Administrowanie**
+  - [Cykl życia przedmiotu](https://github.com/iiuni/projektzapisy/wiki/BitBucket:-Cykl-%C5%BCycia-przedmiotu)
+  - [Konfiguracja Arkuszy Google'a](https://github.com/iiuni/projektzapisy/wiki/Ustawianie-arkuszy-dla-funkcjonalno%C5%9Bci-tworzenia-propozycji-planu)
+  - [Serwer Stagingowy](https://github.com/iiuni/projektzapisy/wiki/Jak-dzia%C5%82a-staging) 
+  - [Inne czynności administracyjne](https://github.com/iiuni/projektzapisy/wiki/Administrowanie-SZ)
+ 
