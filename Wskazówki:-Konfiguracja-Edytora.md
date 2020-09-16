@@ -48,7 +48,10 @@ Mój plik `.vscode/settings.json` wygląda tak (bez komentarzy; przed instalacj�
   "files.exclude": {                         // Nie pokazuje tych katalogów w panelu po lewej. Wyłącza to też szukanie w nich.
     ".vscode": true,
     "**/venv": true,
-    ".yarn": true
+    "**/__pycache__": true,
+    ".yarn": true,
+    "compiled_assets/": true,
+    "node_modules/": true
   },
   "prettier.prettierPath": "bundled"         // Używa Prettier dołączonego do dodatku prettier-vscode i nie marudzi.
 }
