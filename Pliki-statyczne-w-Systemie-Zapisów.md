@@ -11,13 +11,13 @@ Nazwa _pliki statyczne_, choć rozpowszechniona w Django, wydaje się być o tyl
 
 ## Integracja z Django: szybki przegląd
 **Dawny system plików statycznych został przebudowany, dlatego zachęcamy do przeczytania poniższego krótkiego opisu.**
-* **Pliki statyczne (rawfiles)** - Mowa tu o wszelkich plikach niewymagających kompilacji, jak np. obrazki. Do ich serwowania korzystamy z systemu _staticfiles_. Przechowujemy je pod ścieżką `zapisy/static_assets`, z reguły w podfolderze o nazwie aplikacji, która z danego pliku korzysta.
+* **Pliki statyczne (rawfiles)** - Mowa tu o wszelkich plikach niewymagających kompilacji, jak np. obrazki. Do ich serwowania korzystamy z [systemu _staticfiles_](https://docs.djangoproject.com/en/3.1/howto/static-files/). Przechowujemy je w podkatalogu `static/<nazwa aplikacji>/` w folderze aplikcji która z danego pliku korzysta.
 Aby móc zagnieździć taki plik w Djangowym templatcie, korzystamy z wbudowanego tagu `{% static "nazwa_aplikacji/plik" %}`. 
-* **Pliki kompilowane** - Wszelkie pliki Javascript, Typescript, Vue itp. Do ich kompilacji wykorzystujemy Webpacka, a integrację zapewnia paczka [`django-webpack-loader`](https://github.com/ezhome/django-webpack-loader). Korzystanie z niej jest bardzo proste:
+* **Pliki kompilowane** - Wszelkie pliki Javascript, Typescript, Vue, CSS, SCSS itp. Do ich kompilacji wykorzystujemy Webpacka, a integrację zapewnia paczka [`django-webpack-loader`](https://github.com/ezhome/django-webpack-loader). Korzystanie z niej jest bardzo proste:
 
 1. W folderze danej aplikacji tworzymy folder `assets`. To tutaj będziemy przechowywać wszelkie kompilowane pliki danej aplikacji. 
 
-2. W pliku `webpack_resources/asset-defs.js`, w dziale aplikacji oznaczonym odpowiednim komentarzem, umieszczamy definicję naszego _bundle'a_. Z zasady oznaczamy go wedle następującej zasady: `nazwa_aplikacji-nazwa_bundlea`.
+2. W pliku `webpack_resources/asset-defs.js`, w dziale aplikacji oznaczonym odpowiednim komentarzem, umieszczamy definicję naszego _bundle'a_. Z zasady oznaczamy go wedle następującej zasady: `nazwa_aplikacji-nazwa_bundle'a`.
 
 3. W pliku HTML ładujemy zdefiniowany przez `django-webpack-loader` _template tag_: `{% load render_bundle from webpack_loader %}`.
 
