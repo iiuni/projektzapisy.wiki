@@ -108,13 +108,16 @@ Wykonaj polecenie `run server`. Uruchomi to serwer Django i kompilator assetów 
 **UWAGA:** Opcje podane tutaj są potrzebne wyłącznie do zaawansowanych zastosowań (jak choćby konfiguracja fabfile,
 która opisuje, w jaki sposób zbudować produkcyjną wersję assetów); do użytku standardowego nie ma potrzeby zapoznawać się z nimi.
 
-Kompilację uruchamia się skryptami zdefniowanymi w `package.json`. Dostępne są trzy tryby:
-* `yarn devw` - uruchom w trybie _development_ (brak minifikacji i optymalizacji, generowanie [_sourcemap_](https://developer.mozilla.org/en-US/docs/Tools/Debugger/How_to/Use_a_source_map)), tryb _watch_ (automatyczna, inkrementalna kompilacja przy wykryciu zmian w plikach)
+Kompilację uruchamia się skryptami zdefniowanymi w `package.json`. Dostępne są cztery tryby:
+* `yarn dev:watch` - uruchom w trybie _development_ (brak minifikacji i optymalizacji, generowanie [_sourcemap_](https://developer.mozilla.org/en-US/docs/Tools/Debugger/How_to/Use_a_source_map)), tryb _watch_ (automatyczna, inkrementalna kompilacja przy wykryciu zmian w plikach). Tryb ten jest uruchomiony jako usługa systemowa na wirtualnej maszynie developerskiej.
 * `yarn dev` - jak wyżej, ale bez trybu _watch_ (proces kompilatora kończy pracę się po przetworzeniu plików)
-* `yarn build` - skompiluj projekt przy ustawieniach produkcyjnych (brak sourcemap, minifikacja oraz optymalizacja skryptów i styli)
+* `yarn dev:tc` - jak wyżej, ale ze sprawdzaniem typów przez Typescript. Domyślnie uruchomione podczas automatycznych testów na [Travis-ci](travis-ci.com/iiuni/projektzapisy).
+* `yarn build` - skompiluj projekt przy ustawieniach produkcyjnych (brak sourcemap, minifikacja oraz optymalizacja skryptów i styli). Domyślnie uruchomione przy deploy'ach (wrzucaniu nowej wersji kodu na maszynę produkcyjną).
 
 Skrypt `run.py` w głównym katalogu uruchamia serwer Django oraz Webpack w trybie `devw` jak powyżej; tego rozwiązania należy używać przy codziennej pracy. Skrypt w obecnej konfiguracji jest uruchamiany automatycznie.
 
 **Szczegół implementacyjny**: W settings.py `STATICFILES_DIRS` ustawione jest na `compiled_assets`. Chodzi o to, by:
 1. Przy `DEBUG = True` serwer Django odczytywał i udostępniał skompilowane _assety_ z tego katalogu
 2. Podczas _deploy_ za pomocą `fabfile.py` można było standardowo zebrać wszystkie pliki używając `collectstatic`. Warto zwrócić uwagę, że nie można po prostu ustawić `STATIC_ROOT` na `compiled_assets`, bo istnieją również inne pliki statyczne z aplikacji wbudowanych w Django, np. `contrib.auth`. Dlatego niezbędne jest uruchomienie `collectstatic`, które pozbiera pliki zarówno z `compiled_assets`, jak i pozostałych aplikacji w systemie, i zbierze je w jednym miejscu.
+
+**Szczegół techniczny**: W Ubuntu `yarn` kryje się pod komendą `yarnpkg`.
