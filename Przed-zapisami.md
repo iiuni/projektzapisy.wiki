@@ -64,8 +64,11 @@ studenta na dany przedmiot.
 
 Czasy otwarcia wyliczamy zatem po tym, gdy ustalimy czas otwarcia zapisów w
 semestrze (to jest nieco błędna nazwa — jest to w rzeczywistości moment, w
-którym zapisy otwierają się ostatnim studentom).
-Następnie w panelu admina, na liście semestrów wybieramy aktualny semestr i uruchamiamy akcję „Oblicz czasy otwarcia zapisów”.
+którym zapisy otwierają się ostatnim studentom). Następnie w panelu admina, na
+liście semestrów wybieramy aktualny semestr i uruchamiamy akcję „Oblicz czasy
+otwarcia zapisów”.
+
+![Ilustracja](img/opening-times.png)
 
 ## Wymiana certyfikatu SSL na nowy
 
