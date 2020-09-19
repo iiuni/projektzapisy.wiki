@@ -89,7 +89,7 @@ Pełna nazwa _bundle_ to `news-test-bundle` (to jej należy użyć w szablonie D
 ### Pliki statyczne `rawfiles`
 Pliki, które nie wymagają przetwarzania w ramach procesu kompilacji. Opcja ta służy do pracy z obrazami czy dokumentami (pdf).
 
-`rawfiles` umieszczamy w katalogu `zapisy/static_assets`. Z zasady pliki dla danej aplikacji przetrzymujemy w podkatalogu o jej nazwie. Dla przykładu, jeśli chcemy umieścić plik `img.png` w aplikacji `news`, umieszczamy go w lokalizacji: `zapisy/static_assets/news/img.png`.
+`rawfiles` umieszczamy w katalogu `<katalog aplikacji>/static/<nazwa aplikacji>`. Dla przykładu, jeśli chcemy użyć pliku `img.png` w aplikacji `news`, umieszczamy go w lokalizacji: `apps/news/static/news/img.png`.
 
 By go później użyć w szablonie, np. by stworzyć bezpośredni odnośnik, należy skorzystać ze `static`: `{% static "news/img.png" %}`.
 
