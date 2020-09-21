@@ -121,3 +121,7 @@ Skrypt `run.py` w głównym katalogu uruchamia serwer Django oraz Webpack w tryb
 2. Podczas _deploy_ za pomocą `fabfile.py` można było standardowo zebrać wszystkie pliki używając `collectstatic`. Warto zwrócić uwagę, że nie można po prostu ustawić `STATIC_ROOT` na `compiled_assets`, bo istnieją również inne pliki statyczne z aplikacji wbudowanych w Django, np. `contrib.auth`. Dlatego niezbędne jest uruchomienie `collectstatic`, które pozbiera pliki zarówno z `compiled_assets`, jak i pozostałych aplikacji w systemie, i zbierze je w jednym miejscu.
 
 **Szczegół techniczny**: W Ubuntu `yarn` kryje się pod komendą `yarnpkg`.
+
+## Podziękowania
+
+Pierwszą konfigurację z Webpackiem i bundle'ami stworzył w Systemie Zapisów [**@user-45-20**](https://github.com/user-45-20). Istotne uproszczenia zostały wprowadzone ([#962](https://github.com/iiuni/projektzapisy/pull/962)) przez [**@basiekjusz**](https://github.com/basiekjusz) i [**@jasiekmarc**](https://github.com/jasiekmarc).
