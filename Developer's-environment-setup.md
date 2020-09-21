@@ -1,42 +1,58 @@
-## What we use
+# Wstęp
 
-The whole setup is based on VirtualBox virtual machine wrapped on a high level with Vagrant. We are using setup provided by [@florczakraf](https://github.com/florczakraf) and modified in [PR #888](https://github.com/iiuni/projektzapisy/pull/888/).
+System Zapisów jest napisaną w Pythonie aplikacją serwerową. Na serwerze produkcyjnym (czyli w realu) uruchamiamy go za pomocą serwera [_Gunicorn_](//gunicorn.org) ukrytego za _Nginx'em_. _Stanem_ aplikacji zarządza serwer Postgresql.
 
-The whole system is based on Django and PostgreSQL.
+Maszyna dla developera jest skonfigurowana tak, by nie różnić się zanadto od serwera produkcyjnego, ale jednocześnie być łatwą w użyciu i wygodną dla programisty. Nie wymaga od programisty żadnego konfigurowania ani wydawania wielu komend.
 
-## Environment setup
+# Uruchamianie
 
-1. Install VirtualBox and Vagrant.
-2. Clone this repository ( https://github.com/iiuni/projektzapisy ). Its directory will be shared with the virtual machine. Let's call it **project directory**. The root directory of Django application — `zapisy` — will be called **app directory**.
+## Instalacja oprogramowania
 
-## Project setup
+Na swoim komputerze musimy mieć zainstalowany [Virtualbox](https://www.virtualbox.org/), który pozwala nam uruchamiać maszyny wirtualne, oraz [Vagrant](https://www.vagrantup.com/), który potrafi tymi maszynami zarządzać i je łatwo konfigurować. W naszym projekcie mamy taką konfigurację, w pliku [`Vagrantfile`](https://github.com/iiuni/projektzapisy/blob/master-dev/Vagrantfile). Oba programy da się zainstalować na każdym sensownym systemie operacyjnym — w Ubuntu można skorzystać z wersji w repozytorium:
 
-1. Skip this point if you want to have empty database. Download a database dump from the `db_backups` Slack channel. You will probably need `7z` to decompress it. Save it somewhere in the _root directory_ so that it can be accessed from the virtual machine.
-2. Run `vagrant up` inside *project directory*.
-3. In development database dumps every user has their password set to `pass`. If you need an account with administrative privileges, use `mbiernacka`.
-4. Run `vagrant provision` inside *project directory* to setup database again.
+```console
+ja@mojkomputer:~$ sudo apt install virtualbox vagrant
+```
 
-## Running the server
+## Uruchamianie developerskiej wersji Systemu Zapisów
 
-Only thing you have to do is run `vagrant up` inside *project directory* and wait a few minutes.
-Every service you need will run automatically. If you need see logs from Django Runserver service or yarn service:
-1. SSH into your virtual machine (run `vagrant ssh` in *project directory*).
-2. Execute `journalctl -u runserver.service -f` or `journalctl -u yarn_devw.service -f`
+Klonujemy niniejsze repozytorium na swój komputer. Następnie otwieramy terminal w jego głównym katalogu (albo którymkolwiek podkatalogu) i wydajemy polecenie:
+```console
+ja@mojkomputer:projektzapisy$ vagrant up
+```
 
-## Worth noting
+Vagrant ściągnie z internetu świeży obraz maszyny wirtualnej z systemem Ubuntu, a następnie uruchomi proces instalacji wszystkiego, co jest potrzebne by System Zapisów działał. Ten proces nazywa się _provisioning_ i został przez nas zaprogramowany w [_playbooku Ansible_](infra/playbooks/dev/playbook.yml).
 
-* You can quit the VM with `exit` command (or just CTRL-D)
-* You can safely turn off the virtual machine by running `vagrant halt` inside the _project directory_ (when you're outside the VM).
+Gdy proces się zakończy, należy chwilkę odczekać, a następnie wejść (z komputera-hosta) na adres http://0.0.0.0:8000, gdzie nasłuchuje serwer testowy naszej aplikacji (uruchomiony w maszynie wirtualnej).
 
-# Troubleshooting
+### Ładowanie obrazu bazy
 
-### Error when launching Django's server - `ValueError: unknown locale: UTF-8`
+Przed uruchomieniem maszyny warto ściągnąć obraz bazy danych (link można znaleźć na Slacku, na kanale `db_backups`), rozpakować go i umieścić (plik `ii_zapisy_dump_dev.sql`) w głównym katalogu `projektzapisy/`. _Provisioner_ instalujący oprogramowanie wychwyci ten plik i załaduje go do maszyny wirtualnej.
 
-You most probably are a Mac user. You just need to export some variables in your shell's configuration.
+### Wyłączanie maszyny, ponowna instalacja
 
-For Bash users, add the lines listed below to `~/.bash_profile`. For ZSH users, it's `~/.zshrc`:
+Maszynę wirtualną można wyłączyć poleceniem `vagrant halt` lub nawet zniszczyć, poleceniem `vagrant destroy`. Odpalenie polecenia `vagrant provision` gdy maszyna jest uruchomiona spowoduje powtórzenie procesu instalacji — można to zrobić, gdy nasz _playbook_ uległ zmianie, albo gdy chcemy załadować od nowa bazę danych.
 
-````
-export LC_ALL=en_US.UTF-8
-export LANG=en_US.UTF-8
-````
+## Co jest w tej konfiguracji?
+
+W konfiguracji Vagranta katalog projektu (czyli `projektzapisy/`) na naszym komputerze jest zmapowany do `/vagrant/` w maszynie wirtualnej. W maszynie wirtualnej uruchomione są dwie istotne dla nas usługi systemowe:
+1. Serwer testowy naszej aplikacji zapisy, uruchomiony za pomocą polecenia `python manage.py runserver` z katalogu `/vagrant/zapisy/`. Serwer ten jest zdecydowanie mniej wydajny niż ten produkcyjny, ale za to przeładowuje aplikację zawsze, gdy zmieni się jej kod. Dzięki temu możemy programować (na maszynie hosta) i na żywo widzieć efekty.
+2. Kompilator _assetów_ (Javascript/Typescript/Vue/style) obserwujący zmiany w plikach. Uruchomiony za pomocą polecenia `yarnpkg dev:watch`. Dzięki temu możemy programować we front-endzie i na żywo widzieć efekty (więcej informacji: [Praca nad front-endem](Pliki-statyczne-w-Systemie-Zapisów)).
+
+# Inne porady
+
+- Live-kompilator assetów nie poradzi sobie, gdy dodajemy nowy _bundle_ (w pliku `asset-defs.js`) lub jakieś zależności (do pliku `package.json`). Musimy wtedy zrestartować maszynę wirtualną (poleceniem `vagrant reload`).
+- Gdy dodajemy jakąś zależność Pythonową (do plików `requirements.*.txt`), musimy przeprowadzić jeszcze raz _provisioning_.
+- Jeśli chcemy, by Django wygenerowało nam migracje po zmianach w strukturze bazy danych, musimy zalogować się do maszyny wirtualnej:
+  ```console
+  ja@mojkomputer:projektzapisy$ vagrant ssh 
+  ```
+  wewnątrz maszyny wirtualnej wchodzimy do katalogu `/vagrant/zapisy` i odpalamy polecenie:
+  ```console
+  (env3) vagrant@ubuntu-focal:/vagrant/zapisy$ python manage.py makemigrations
+  ```
+- Jeśli maszyna wirtualna zacina się podczas _provisioningu_ (na przykład na kroku _Gathering facts_), warto go przerwać (<kbd>Ctrl+C</kbd>) i uruchomić od nowa (`vagrant provision`).
+
+# Podziękowania
+
+Pierwszy set-up z użyciem Vagranta wprowadził do naszego projektu [**@florczakraf**](https://github.com/florczakraf). Obecne rozwiązanie z użyciem Ansible (i nie wymagające logowania się do maszyny wirtualnej) stworzyli [**@barnij**](https://github.com/barnij) i [**@receek**](https://github.com/receek) ([#888](https://github.com/iiuni/projektzapisy/pull/888/)).
