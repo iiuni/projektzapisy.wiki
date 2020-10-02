@@ -27,7 +27,9 @@ Gdy proces się zakończy, należy chwilkę odczekać, a następnie wejść (z k
 
 ### Ładowanie obrazu bazy
 
-Przed uruchomieniem maszyny warto ściągnąć obraz bazy danych (link można znaleźć na Slacku, na kanale `db_backups`), rozpakować go i umieścić (plik `ii_zapisy_dump_dev.sql`) w głównym katalogu `projektzapisy/`. _Provisioner_ instalujący oprogramowanie wychwyci ten plik i załaduje go do maszyny wirtualnej.
+Przed uruchomieniem maszyny warto ściągnąć obraz bazy danych (link można znaleźć na Slacku, na kanale `#db_backups`), rozpakować go i umieścić (plik `ii_zapisy_dump_dev.sql`) w głównym katalogu `projektzapisy/`. _Provisioner_ instalujący oprogramowanie wychwyci ten plik i załaduje go do maszyny wirtualnej.
+
+Obraz bazy jest zanonimizowany. Zamazane są w nim nazwiska, adresy email i inne „wrażliwe” dane. Hasła wszystkich użytkowników są zamienione na `pass`.
 
 ### Wyłączanie maszyny, ponowna instalacja
 
