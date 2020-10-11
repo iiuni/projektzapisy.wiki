@@ -54,6 +54,11 @@ W konfiguracji Vagranta katalog projektu (czyli `projektzapisy/`) na naszym komp
   (env3) vagrant@ubuntu-focal:/vagrant/zapisy$ python manage.py makemigrations
   ```
 - Jeśli maszyna wirtualna zacina się podczas _provisioningu_ (na przykład na kroku _Gathering facts_), warto go przerwać (<kbd>Ctrl+C</kbd>) i uruchomić od nowa (`vagrant provision`).
+- Użytkownicy **Windowsa** napotykają często na bardzo trudne do zdiagnozowania kłopoty związane z kodowaniem końca linii. W Windowsie koniec linii koduje się za pomocą `\r\n` (CRLF — _carriage return, line feeed_), zaś w Uniksie/Linuksie tylko za pomocą `\n` (LF). Nasz kod jest uruchamiany na Linuksie, więc w naszym projekcie trzymamy się standardu uniksowego. Git na Windowsie próbuje być jednak mądrzejszy i przy klonowaniu repozytorium zamienia `\n` na `\r\n` — co prowadzi do problemów z maszyną wirtualną. By upewnić się, że:
+  - Klonujemy pliki bez konwertowania, oraz;
+  - Nie wrzucamy do repozytorium plików z windowsowymi końcami linii; 
+
+  Należy ustawienie Git-a [`core.autocrlf` ustawić na `input`](https://stackoverflow.com/a/41282375).
 
 # Podziękowania
 
