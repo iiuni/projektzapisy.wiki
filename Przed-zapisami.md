@@ -4,7 +4,7 @@ W tej notatce zebrane są opisy wykonywania poszczególnych czynności administr
 
 1. [Import planu](#import-planu)
 2. [Import danych studentów z USOS](#import-danych-studentów-z-usos)
-3. [Generowanie czasów T0](#generowanie-czasów-t0)
+3. [Generowanie czasów T0](#generowanie-czasów-otwarcia)
 4. [Wymiana certyfikatu SSL na nowy](#wymiana-certyfikatu-ssl-na-nowy)
 
 ## Import planu
