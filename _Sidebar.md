@@ -3,6 +3,7 @@
 - [Uwijanie gniazdka developera](Developer's-environment-setup)
 - [Praca nad front-endem](Pliki-statyczne-w-Systemie-Zapisów)
 - [Aplikacje w Systemie](Opis-aplikacji)
+- [Wskazówki: Programowanie](Na-co-uważać-przy-programowaniu%3F)
 - [Wskazówki: Konfiguracja Edytora](Wskazówki%3A-Konfiguracja-Edytora)
 
 **Administrowanie**
