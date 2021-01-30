@@ -12,3 +12,4 @@
 - [Konfiguracja Arkuszy Google'a](Ustawianie-arkuszy-dla-funkcjonalno%C5%9Bci-tworzenia-propozycji-planu)
 - [Serwer Stagingowy](Jak-działa-staging)
 - [Czynności przed zapisami](Przed-zapisami)
+- [Wymiana danych z systemem USOS](Wymiana-danych-z-systemem-USOS)
