@@ -31,7 +31,7 @@ Obiekty w Systemie Zapisów odpowiadają obiektom w USOS-ie w następujący spo
 |           `Student`            |    `DZ_STUDENCI` (`ID:int`)    |           `usos_id:int`         |
 |          `Classroom`           |        `DZ_SALE` (`ID:int`)    |           `usos_id:int`         |
 |           `Semester`           | `DZ_CYKLE_DYDAKTYCZNE` (`KOD:str`) |      `usos_kod:str`         |
-|         `CourseInstance`       | `DZ_PRZEDMIOTY_CYKLI` (`PRZ_KOD:string, CDYD_KOD:string`) | `usos_kod:str` _(odpowiada `PRZ_KOD`)_ |
+|         `CourseInstance`       | `DZ_PRZEDMIOTY_CYKLI` (`PRZ_KOD:string, CDYD_KOD:string`) | `usos_kod:str` _(odpowiada `PRZ_KOD-CDYD_KOD`)_ |
 |             `Group`            | `DZ_GRUPY` (`ZAJ_CYK_ID:int, NR:int`) | `usos_nr:int` _(odpowiada `NR`)_ |
 |             `Term`             |  `DZ_TERMINY_GRUP` (`ID:int`)  |           _(brak)_              |
 
