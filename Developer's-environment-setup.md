@@ -21,7 +21,16 @@ Klonujemy niniejsze repozytorium na swój komputer. Następnie otwieramy termina
 ja@mojkomputer:projektzapisy$ vagrant up
 ```
 
-Vagrant ściągnie z internetu świeży obraz maszyny wirtualnej z systemem Ubuntu, a następnie uruchomi proces instalacji wszystkiego, co jest potrzebne by System Zapisów działał. Ten proces nazywa się _provisioning_ i został przez nas zaprogramowany w [_playbooku Ansible_](infra/playbooks/dev/playbook.yml).
+Vagrant ściągnie z internetu świeży obraz maszyny wirtualnej z systemem Ubuntu, a następnie uruchomi proces instalacji (prawie) wszystkiego, co jest potrzebne by System Zapisów działał. Ten proces nazywa się _provisioning_ i został przez nas zaprogramowany w [_playbooku Ansible_](infra/playbooks/dev/playbook.yml).
+
+Do poprawnego działania naszej aplikacji potrzebujemy jeszcze:
+ * ściągnąć ze Slacka plik `google_drive.json`, który zawiera klucz prywatny do Google Drive, gdzie przechowujemy pliki graficzne, a następnie wkleić go do katalogu `/zapisy`,
+ * w pliku `/zapisy/zapisy/settings.py` w sekcji `Google Drive Storage Settings` zmienić wartość zmiennej `GOOGLE_DRIVE_STORAGE_JSON_KEY_FILE` z `None` na `'google_drive.json'`. Nie należy pushować tej zmiany na repozytorium (jeśli tak się stanie testy w `GitHub Actions` będą kończyć się niepowodzeniem).
+
+Gdy _provisioning_ się zakończy i powyższe kroki zostaną wykonane, należy wydać w konsoli polecenie:  
+```console
+ja@mojkomputer:projektzapisy$ vagrant reload
+```
 
 Gdy proces się zakończy, należy chwilkę odczekać, a następnie wejść (z komputera-hosta) na adres http://0.0.0.0:8000, gdzie nasłuchuje serwer testowy naszej aplikacji (uruchomiony w maszynie wirtualnej).
 
