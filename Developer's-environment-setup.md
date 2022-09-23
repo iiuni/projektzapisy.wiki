@@ -23,9 +23,6 @@ ja@mojkomputer:projektzapisy$ vagrant up
 
 Vagrant ściągnie z internetu świeży obraz maszyny wirtualnej z systemem Ubuntu, a następnie uruchomi proces instalacji (prawie) wszystkiego, co jest potrzebne by System Zapisów działał. Ten proces nazywa się _provisioning_ i został przez nas zaprogramowany w [_playbooku Ansible_](infra/playbooks/dev/playbook.yml).
 
-Do poprawnego działania naszej aplikacji potrzebujemy jeszcze ściągnąć ze Slacka plik `google_drive.json`, który zawiera klucz prywatny do Google Drive, gdzie przechowujemy pliki graficzne, a następnie wkleić go do katalogu `/zapisy`,
-
-
 Gdy _provisioning_ się zakończy i powyższe kroki zostaną wykonane, należy wydać w konsoli polecenie:  
 ```console
 ja@mojkomputer:projektzapisy$ vagrant reload
