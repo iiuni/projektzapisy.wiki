@@ -16,6 +16,16 @@ i możemy je „załadować”
 ```
 source venv/bin/activate
 ```
+<details><summary>Równoważne polecenie dla systemu Windows</summary>
+<p>
+
+```
+.\venv\Scripts\activate
+```
+
+</p>
+</details>
+
 Dzięki temu, gdy zainstalujemy pythonowe zależności
 ```
 pip install -r requirements.development.txt
