@@ -4,7 +4,7 @@ Większość pracy odbywa się w folderze `zapisy/`, więc tylko ten folder mam 
 
 ## Rozszerzenia
 
-Mam zainstalowane następujące rozszerzenia: „Python”, „Pylance” (Language Server z szybkim type-checking'iem dla Pythona), „Prettier - Code formatter”, „Vetur” (do pisania komponentów w bibliotece Vue).
+Mam zainstalowane następujące rozszerzenia: „Python”, „Pylance” (Language Server z szybkim type-checking'iem dla Pythona), „Prettier - Code formatter”, „Vetur” (do pisania komponentów w bibliotece Vue, dobrą alternatywą jest oficjalna wtyczka „Volar”).
 
 ## Virtualenv
 
@@ -40,9 +40,15 @@ VSCode sam z siebie rozumie JavaScript/Typescript — także ten w plikach `.vu
 
 VSCode domyślnie używa do analizy kodu wbudowanej w edytor instancji Typescripta. Niestety, nie rozumie ona modułów importowanych za pomocą PnP (Plug'n'Play — mechanizm zastępujący folder `node_modules`) i nie potrafi sprawdzać typów importowanych zależności. Można powiedzieć edytorowi, żeby używał naszego Typescripta — tego samego, którym kompilujemy nasz kod. W tym celu trzeba uruchomić z konsoli
 ```
-yarn && yarn dlx @yarnpkg/pnpify --sdk vscode
+yarn && yarn dlx @yarnpkg/sdks vscode
 ```
 co instaluje wszystkie zależności JS-owe, i dodaje odpowiednie ustawienia do `.vscode/settings.json`. Przy okazji zostaje zainstalowany nasz Prettier i do ustawień VSCode automatycznie zostaje dodana ścieżka do niego — co przy okazji rozwiązuje opisany wyżej problem.
+
+Jeśli wciąż widoczne są błędy w postaci `Cannot find module X ...` w plikach .vue, to prawdopodobnie konieczne jest ręczne wskazanie wersji Typescripta. W przypadku wtyczki *Volar* można to zrobić w następujący sposób:
+
+* Otwórz linię poleceń, np. skrótem skrótem `ctrl`+`shift`+`p`.
+* Wyszukaj polecenie „Volar: Select TypeScript version...”.
+* Wybierz „Use Workspace Version”.
 
 ## Ustawienia edytora
 Mój plik `.vscode/settings.json` wygląda tak (bez komentarzy; przed instalacją SDK):
