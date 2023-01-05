@@ -68,7 +68,8 @@ W konfiguracji Vagranta katalog projektu (czyli `projektzapisy/`) na naszym komp
 - Przed pushowaniem zmian należy zainstalować yarn i w katalogu /zapisy wpisać polecenie
  ```console 
 yarn prettier --check apps
-```, które wypisze nazwy plików, w których są problemy z formatowaniem lub
+```
+, które wypisze nazwy plików, w których są problemy z formatowaniem lub
 ```console
 yarn prettier --write apps
 ```
