@@ -67,11 +67,11 @@ W konfiguracji Vagranta katalog projektu (czyli `projektzapisy/`) na naszym komp
   Należy ustawienie Git-a [`core.autocrlf` ustawić na `input`](https://stackoverflow.com/a/41282375).
 - Przed pushowaniem zmian należy zainstalować yarn i w katalogu /zapisy wpisać polecenie
  ```console 
-yarn prettier --check apps
+ja@mojkomputer:projektzapisy/zapisy$ yarn prettier --check apps
 ```
 , które wypisze nazwy plików, w których są problemy z formatowaniem lub
 ```console
-yarn prettier --write apps
+ja@mojkomputer:projektzapisy/zapisy$ yarn prettier --write apps
 ```
 , które od razu sformatuje pliki. To pomoże uniknąć problemów z linterem – narzędziem do testów przeprowadzanych na githubie po zapushowaniu, które sprawdza napisany kod pod kątem błedów z formatowaniem.
 
