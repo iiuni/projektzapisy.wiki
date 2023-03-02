@@ -1,3 +1,5 @@
+**UWAGA: ten dokument jest nieaktualny – dotyczy starej, wycofanej implementacji aplikacji efektów.**
+
 # Wstęp
 
 Wymagania potrzebne do ukończenia studiów są trzymane w pliku `wymagania.json` w folderze `/zapisy`. Można ten plik edytować, bez potrzeby ponownego uruchamiania całej aplikacji. Znaczy to, że jeśli chcemy coś poprawić lub dodać nowe wymagania to wystarczy edytować ten plik. Gdy student wchodzi w zakładkę _Moje studia_ to ładowany jest plik z wymaganiami i na jego podstawie wyświetla się strona z wymaganiami oraz jest liczony progres studenta w drodze do ukończenia studiów. Wyświetlenie informacji związanych z progresem studenta wymaga jednak uzupełnienia w SZ danych związanych z ukończonymi przedmiotami.
