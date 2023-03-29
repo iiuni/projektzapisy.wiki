@@ -23,6 +23,8 @@ source venv/bin/activate
 .\venv\Scripts\activate
 ```
 
+Polityka uruchamiania skryptów na systemie Windows może zabronić nam wykonania tego polecenia, w takim przypadku można uruchomić powłokę jako administrator i ją zmienić poleceniem `Set-ExecutionPolicy Unrestricted`.
+
 </p>
 </details>
 
