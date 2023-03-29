@@ -14,6 +14,13 @@ Na swoim komputerze musimy mieć zainstalowany [Virtualbox](https://www.virtualb
 ja@mojkomputer:~$ sudo apt install virtualbox vagrant
 ```
 
+Analogicznie polecenia na Windowsie:
+
+```console
+PS C:\Users\user> winget install vagrant
+PS C:\Users\user> winget install virtualbox
+```
+
 ## Uruchamianie developerskiej wersji Systemu Zapisów
 
 Klonujemy niniejsze repozytorium na swój komputer. Następnie otwieramy terminal w jego głównym katalogu (albo którymkolwiek podkatalogu) i wydajemy polecenie:
@@ -23,12 +30,12 @@ ja@mojkomputer:projektzapisy$ vagrant up
 
 Vagrant ściągnie z internetu świeży obraz maszyny wirtualnej z systemem Ubuntu, a następnie uruchomi proces instalacji (prawie) wszystkiego, co jest potrzebne by System Zapisów działał. Ten proces nazywa się _provisioning_ i został przez nas zaprogramowany w [_playbooku Ansible_](infra/playbooks/dev/playbook.yml).
 
-Gdy _provisioning_ się zakończy i powyższe kroki zostaną wykonane, należy wydać w konsoli polecenie:  
+Gdy _provisioning_ się zakończy i powyższe kroki zostaną wykonane, może konieczne być wykonanie polecenia:  
 ```console
 ja@mojkomputer:projektzapisy$ vagrant reload
 ```
 
-Gdy proces się zakończy, należy chwilkę odczekać, a następnie wejść (z komputera-hosta) na adres http://0.0.0.0:8000, gdzie nasłuchuje serwer testowy naszej aplikacji (uruchomiony w maszynie wirtualnej).
+Gdy proces się zakończy, należy chwilkę odczekać, a następnie wejść (z komputera-hosta) na adres http://0.0.0.0:8000 (lub localhost:8000), gdzie nasłuchuje serwer testowy naszej aplikacji (uruchomiony w maszynie wirtualnej).
 
 ### Ładowanie obrazu bazy
 
