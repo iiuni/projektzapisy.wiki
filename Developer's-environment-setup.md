@@ -72,6 +72,7 @@ W konfiguracji Vagranta katalog projektu (czyli `projektzapisy/`) na naszym komp
   - Nie wrzucamy do repozytorium plików z windowsowymi końcami linii; 
 
   Należy ustawienie Git-a [`core.autocrlf` ustawić na `input`](https://stackoverflow.com/a/41282375).
+- Użytkownicy **Windows 11** mogą napotkać problemy związane z wydajnością maszyn wirtualnych uruchamianych w VirtualBoxie, w szczególności naszej deweloperskiej wersji systemu zapisów. Jeśli maszyna uruchamia się podejrzanie długo, a w jej podglądzie widzimy ikonkę żółwika w prawym dolnym rogu, to należy się upewnić, że wyłączona jest opcja "Integralność pamięci" pod "Ustawienia > Prywatność i zabezpieczenia > Zabezpieczenia Windows > Zabezpieczenia urządzenia > Izolacja rdzenia", która może uniemożliwić VirtualBoxowi korzystanie z odpowiedniej akceleracji.
 - Przed pushowaniem zmian należy zainstalować yarn i w katalogu /zapisy wpisać polecenie
   ```console 
   ja@mojkomputer:projektzapisy/zapisy$ yarn prettier --check apps
