@@ -8,4 +8,16 @@ Chcemy (znacznie) rozwinąć tę funkcjonalność, przy czym będzie się ona o
 
 # Co (z grubsza) chcemy osiągnąć
 
-Pokój na Bliskim Wschodzie
+Po pierwsze, w wersji produkcyjnej muszą zacząć się pojawiać dane w modelu `CompletedCourses`, ale to nie jest kwestia związana z kodem aplikacji – z wyjątkiem tego, że REST API tego modelu było błędnie zaprojektowane; jest już na to poprawka i jeśli okaże się dobra, to w tej sprawie raczej nie mamy więcej do roboty.
+
+Po drugie, chcemy **jakoś** zakodować wymagania zawarte w programach studiów, a przynajmniej ich istotną część.
+
+Po trzecie, na podstawie danych z modelu oraz zakodowanych wymagań, chcemy prezentować informacje, które wymagania są już spełnione, a które nie, i ile jeszcze do tego brakuje.
+
+# Kodowanie programów
+
+JSONs galore
+
+# Prezentacja wymagań
+
+TODO
