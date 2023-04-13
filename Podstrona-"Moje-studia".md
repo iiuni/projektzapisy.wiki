@@ -14,6 +14,8 @@ Po drugie, chcemy **jakoś** zakodować wymagania zawarte w programach studiów,
 
 Po trzecie, na podstawie danych z modelu oraz zakodowanych wymagań, chcemy prezentować informacje, które wymagania są już spełnione, a które nie, i ile jeszcze do tego brakuje.
 
+Obecne prace są w _branchu_ https://github.com/iiuni/projektzapisy/tree/create-my-studies-page. Poprzednie podejście do tematu #1178 (którego dotyczy strona Wiki [[Plik z wymaganiami studiów   wymagania.json]]) zostało wdrożone, ale chyba przedwcześnie – w pewnym momencie zaczęły pojawiać się nieoczywiste do zdiagnozowania wyjątki i m.in. dlatego zmiana została wycofana; tym niemniej niektóre pomysły być może można zaadaptować.
+
 # Kodowanie programów
 
 JSONs galore
