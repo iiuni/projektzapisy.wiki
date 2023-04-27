@@ -10,7 +10,7 @@ Chcemy (znacznie) rozwinąć tę funkcjonalność, przy czym będzie się ona o
 
 Po pierwsze, w wersji produkcyjnej muszą zacząć się pojawiać dane w modelu `CompletedCourses`, ale to nie jest kwestia związana z kodem aplikacji – z wyjątkiem tego, że REST API tego modelu było błędnie zaprojektowane; jest już na to poprawka i jeśli okaże się dobra, to w tej sprawie raczej nie mamy więcej do roboty.
 
-Po drugie, chcemy **jakoś** zakodować wymagania zawarte w programach studiów, a przynajmniej ich istotną część.
+Po drugie, chcemy **jakoś** zakodować wymagania zawarte w programach studiów, a przynajmniej ich istotną część. Implementujemy, przynajmniej na razie, tylko wymagania dotyczące **ukończenia studiów**, zakładając, że śledzenie zaliczania kolejnych semestrów jest dostatecznie proste dla człowieka.
 
 Po trzecie, na podstawie danych z modelu oraz zakodowanych wymagań, chcemy prezentować informacje, które wymagania są już spełnione, a które nie, i ile jeszcze do tego brakuje.
 
@@ -31,13 +31,25 @@ Programy studiów chcemy zakodować w dokumentach JSON stworzonych w ten sposób
 
 Obecnie leżą one bezpośrednio w repozytorium (np. https://github.com/iiuni/projektzapisy/blob/create-my-studies-page/zapisy/apps/effects/inf1stlic.json), natomiast docelowo powinny trafić do bazy. Mamy już model `Program`, ale skoro programy mają swoje warianty, to będzie potrzebny jakiś nowy, o np. takich atrybutach:
 - krótka i długa nazwa
-- data rozpoczęcia studiów, od której obowiązuje;być może to jest wtórne względem (krótkiej) nazwy
+- data rozpoczęcia studiów, od której obowiązuje; być może to jest wtórne względem (krótkiej) nazwy
 - `ForeignKey` do `Program`
 - JSON z wymaganiami (być może na początek tylko ścieżka do niego)
 - URL do dokumentu ze strony Instytutu
 
 Nie wszystkie wymagania przewidziane w programie studiów zdecydujemy się prezentować (nie wszystkie się w ogóle będzie dało w oparciu o dane gromadzone w SZ – np. lektoraty, WFy) i informacja o tym też się powinna w tych JSONach znajdować.
 
+Być może przydałby się (nawet do wewnętrznego użytku) bardziej szczegółowy opis tych JSONów (i/lub _schema_ do ich walidacji, ale to tak tylko "dla porządku", tj. nie planujemy wymiany tych dokumentów z żadnym innym serwisem), ale na razie go nie ma. Podstawowa idea jest taka, żeby wymagania do zaliczenia studiów znajdowały się na liście (pod kluczem `"wymagania"`) w postaci obiektów; typowy taki obiekt może mieć klucze `"liczba_ects"`, `"liczba_przedmiotow"`, `"typy_przedmiotow"`, `"tagi_przedmiotow"`, na podstawie których oblicza się, czy wymaganie jest spełnione, czy nie (i ew. "jak bardzo"), klucz `"nazwa"` służyłby tylko do wyświetlania opisu danego wymagania.
+
 # Prezentacja wymagań
 
-TODO
+Poniższa makieta przygotowana przez @TWolczanski jest wystarczająco dobra, przynajmniej jeśli chodzi o pierwszą wersję strony, którą chciałybyśmy publicznie pokazać:
+
+![version2](https://user-images.githubusercontent.com/16328696/234823221-e2c952e5-60cf-484e-ab2a-9fead703272e.png)
+
+Warto zwrócić uwagę na "niezakodowane" wymagania, zgrupowane na końcu listy. Na potrzeby wersji mobilnej można zaimplementować (chyba niezbyt skomplikowanie) przełączanie się do [takiego wariantu](https://user-images.githubusercontent.com/16328696/234823215-ad2f1228-289e-44b2-b506-081eb2455f14.png) poniżej pewnego _breakpointu_.
+
+# Misc
+
+Z "wysokopoziomowych" rzeczy do zrobienia jest m.in.
+- uporządkowanie i zakodowanie kolejnych programów studiów
+- przemyślenie sensowności wprowadzenia np. nowych typów przedmiotów (choćby praktyki zawodowe), jeśli miałoby to niskim kosztem pozwolić na zakodowanie pewnych wymagań dotąd "niekodowalnych" (a dla praktyk zawodowych przy okazji temat wiąże się, choć chyba dość luźno, z potrzebą uruchomienia ich oceny, tj. à la ocena zajęć)
