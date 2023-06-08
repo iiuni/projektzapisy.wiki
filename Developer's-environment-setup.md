@@ -65,6 +65,14 @@ W konfiguracji Vagranta katalog projektu (czyli `projektzapisy/`) na naszym komp
   ```console
   (env3) vagrant@ubuntu-focal:/vagrant/zapisy$ python manage.py makemigrations
   ```
+- Aby przetestować nasze zmiany na backend'ie należy skorzystać z unit testów. Aby je wywołać należy wewnątrz maszyny wirtualnej wejść do 
+  katalogu `/vagrant/zapisy` i odpalić polecenie:
+  ```console
+  (env3) vagrant@ubuntu-focal:/vagrant/zapisy$ python manage.py test
+  ```
+  Komenda ta odpala wszystkie testy i informuje nas o ich wyniku. Jeżeli zmieniamy lub dodajemy nową logikę należy zmodyfikować/dodać nowe 
+  testy pokrywające wszystkie przypadki. Więcej o unit testach w [Django](https://docs.djangoproject.com/en/4.2/topics/testing/overview/) i 
+  w [Pythonie](https://docs.python.org/3/library/unittest.html#module-unittest).
 - Jeśli maszyna wirtualna zacina się podczas _provisioningu_ (na przykład na kroku _Gathering facts_), warto go przerwać (<kbd>Ctrl+C</kbd>) i uruchomić od nowa (`vagrant provision`).
 - Łączenie się z deweloperską bazą danych zostało opisane na osobnej stronie wiki: [Łączenie się z serwerem bazy danych środowiska deweloperskiego](https://github.com/iiuni/projektzapisy/wiki/Łączenie-się-z-serwerem-bazy-danych-środowiska-deweloperskiego)
 - Użytkownicy **Windowsa** napotykają często na bardzo trudne do zdiagnozowania kłopoty związane z kodowaniem końca linii. W Windowsie koniec linii koduje się za pomocą `\r\n` (CRLF — _carriage return, line feeed_), zaś w Uniksie/Linuksie tylko za pomocą `\n` (LF). Nasz kod jest uruchamiany na Linuksie, więc w naszym projekcie trzymamy się standardu uniksowego. Git na Windowsie próbuje być jednak mądrzejszy i przy klonowaniu repozytorium zamienia `\n` na `\r\n` — co prowadzi do problemów z maszyną wirtualną. By upewnić się, że:
