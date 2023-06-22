@@ -3,6 +3,6 @@ Zmiany wprowadzane w bazie danych w czasie sesji vagranta są tymczasowe, tzn. z
 1. Połączyć się z maszyną za pomocą ssh ([instrukcję łączenia się przez ssh i informacje o danych do logowania można znaleźć tutaj](https://github.com/iiuni/projektzapisy/wiki/%C5%81%C4%85czenie-si%C4%99-z-serwerem-bazy-danych-%C5%9Brodowiska-deweloperskiego))
 2. Uruchomić na maszynie wirtualnej polecenie: `pg_dump fereol -h 127.0.0.1 -U fereol > my_dump.dump`
 3. Potem **lokalnie**, w głównym katalogu repozytorium (tym w którym znajduje się m.in. Vagrantfile) uruchomić następujące komendy:
-    * vagrant ssh-config > config.txt
-    * scp -F config.txt default:/home/vagrant/my_dump.dump .
+    * `vagrant ssh-config > config.txt`
+    * `scp -F config.txt default:/home/vagrant/my_dump.dump .`
 4. Jeśli chcemy żeby vagrant używał naszego dumpa, musimy zmienić mu nazwę na _ii_zapisy_dump_dev.sql_
