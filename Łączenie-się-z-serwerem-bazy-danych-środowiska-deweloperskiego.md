@@ -9,6 +9,11 @@ a następnie uruchomić klienta używając ww. danych logowania:
 ```console
 (env3) vagrant@ubuntu-focal:~$ psql -h 127.0.0.1 -U fereol
 ```
+choć tak naprawdę jeszcze prościej (bo bez konieczności sprawdzania ww. danych) skorzystać z dostarczanej przez Django drogi na skróty:
+```console
+(env3) vagrant@ubuntu-focal:~$ cd /vagrant/zapisy/
+(env3) vagrant@ubuntu-focal:/vagrant/zapisy$ python3 manage.py dbshell
+```
 
 # Połączenie spoza maszyny wirtualnej
 
