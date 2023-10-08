@@ -13,4 +13,3 @@
 - [Serwer Stagingowy](Jak-działa-staging)
 - [Czynności przed zapisami](Przed-zapisami)
 - [Wymiana danych z systemem USOS](Wymiana-danych-z-systemem-USOS)
-- [Plik z wymaganiami studiów - wymagania.json](Plik-z-wymaganiami-studiów---wymagania.json)
