@@ -29,7 +29,7 @@ ja@mojkomputer:projektzapisy$ vagrant ssh
 ```
 Ostatnie polecenie przeładowuje serwer bazodanowy uwzględniając zmienioną konfigurację.
 
-W tym momencie możemy połączyć się używając klienta uruchomionego na maszynie lokalnej przy użyciu tych samych danych logowania, co wcześniej, musimy jednak wybrać port, na który został przekierowany serwer bazodanowy maszyny wirtualnej (zamiast np. portu domyślnego, na którym może nasłuchiwać nasz lokalny PostgreSQL, o ile go mamy). Zgodnie z zawartością pliku [`Vagrantfile`](https://github.com/iiuni/projektzapisy/blob/master-dev/Vagrantfile#L23) jest to `15432`. Na przykład _lokalny_ terminal PostgreSQL uruchomić można tak:
+W tym momencie możemy połączyć się używając klienta uruchomionego na maszynie lokalnej przy użyciu tych samych danych logowania, co wcześniej, musimy jednak wybrać port, na który został przekierowany serwer bazodanowy maszyny wirtualnej (zamiast np. portu domyślnego, na którym może nasłuchiwać nasz lokalny PostgreSQL, o ile go mamy). Zgodnie z zawartością pliku [`Vagrantfile`](https://github.com/iiuni/projektzapisy/blob/master-dev/Vagrantfile#L23) jest to `15432`. Na przykład **lokalny** terminal PostgreSQL uruchomić można tak:
 ```console
 ja@mojkomputer:~$ psql -h 127.0.0.1 -p 15432 -U fereol
 ```
