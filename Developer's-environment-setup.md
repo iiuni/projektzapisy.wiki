@@ -93,13 +93,13 @@ W konfiguracji Vagranta katalog projektu (czyli `projektzapisy/`) na naszym komp
   sprawdza napisany kod pod kątem błedów z formatowaniem.
 
 - podczas debbunging przydatna może okazać się możliwość wyświetlania różnych wartości. Często robi się to za pomocną zwykłych print statementów, aczkolwiek to podejście nie zadziała przy Systemie Zapisów i należy skorzystać z loggowania. W wybranym module należy użyć np. biblioteki logging:
-```python
-import logging
-logging.basicConfig(level=logging.INFO,format='%(asctime)s [%(name)-20.20s]  %(message)s')
-logger = logging.getLogger(__name__)
-logger.info('hello world')
-```
-Zapisanego loga należy szukać w logach systemu, których lokalizacja jest określona w obiekcie LOGGING w pliku projektzapisy\zapisy\zapisy\settings.py (na dzień pisania tej informacji jest to plik /vagrant/zapisy/logs/djangoproject.log)
+  ```python
+  import logging
+  logging.basicConfig(level=logging.INFO,format='%(asctime)s [%(name)-20.20s]  %(message)s')
+  logger = logging.getLogger(__name__)
+  logger.info('hello world')
+  ```
+  Zapisanego loga należy szukać w logach systemu, których lokalizacja jest określona w obiekcie LOGGING w pliku projektzapisy\zapisy\zapisy\settings.py (na dzień pisania tej informacji jest to plik /vagrant/zapisy/logs/djangoproject.log)
 
 # Podziękowania
 
