@@ -92,6 +92,15 @@ W konfiguracji Vagranta katalog projektu (czyli `projektzapisy/`) na naszym komp
   które od razu sformatuje pliki. To pomoże uniknąć problemów z linterem – narzędziem do testów przeprowadzanych na githubie po zapushowaniu, które 
   sprawdza napisany kod pod kątem błedów z formatowaniem.
 
+- podczas debbunging przydatna może okazać się możliwość wyświetlania różnych wartości. Często robi się to za pomocną zwykłych print statementów, aczkolwiek to podejście nie zadziała przy Systemie Zapisów i należy skorzystać z loggowania. W wybranym module należy użyć np. biblioteki logging:
+```python
+import logging
+logging.basicConfig(level=logging.INFO,format='%(asctime)s [%(name)-20.20s]  %(message)s')
+logger = logging.getLogger(__name__)
+logger.info('hello world')
+```
+Zapisanego loga należy szukać w logach systemu, których lokalizacja jest określona w obiekcie LOGGING w pliku projektzapisy\zapisy\zapisy\settings.py (na dzień pisania tej informacji jest to plik /vagrant/zapisy/logs/djangoproject.log)
+
 # Podziękowania
 
 Pierwszy set-up z użyciem Vagranta wprowadził do naszego projektu [**@florczakraf**](https://github.com/florczakraf). Obecne rozwiązanie z użyciem Ansible (i nie wymagające logowania się do maszyny wirtualnej) stworzyli [**@barnij**](https://github.com/barnij) i [**@receek**](https://github.com/receek) ([#888](https://github.com/iiuni/projektzapisy/pull/888/)).
