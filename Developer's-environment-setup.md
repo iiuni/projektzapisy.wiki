@@ -91,7 +91,7 @@ W konfiguracji Vagranta katalog projektu (czyli `projektzapisy/`) na naszym komp
   $ yarnpkg prettier --write apps/
   ```
   (i oczywiście scommitować zmiany). Analogiczne polecenia można wykonać na maszynie macierzystej, choć mogą wkraść się różnice m.in. w konfiguracji linterów czy nawet nazwach poleceń (w innych niż Ubuntu dystrybucjach `yarnpkg` może nazywać się `yarn`).
-- Tam, gdzie "normalnie" użyłybyśmy funkcji `print` do debugowania Pythonowych skryptów, warto zamiast tego użyć mechanizmu logów zapewnionego przez moduł `logging` ze standardowej biblioteki (używanego już zresztą bezpośrednio przez Django i dodatkowo w kilku miejscach jawnie w kodzie SZ), na przykład tak:
+- Tam, gdzie "normalnie" użylibyśmy funkcji `print` do debugowania Pythonowych skryptów, warto zamiast tego użyć mechanizmu logów zapewnionego przez moduł `logging` ze standardowej biblioteki (używanego już zresztą bezpośrednio przez Django i dodatkowo w kilku miejscach jawnie w kodzie SZ), na przykład tak:
   ```python
   import logging
   logger = logging.getLogger(__name__)
