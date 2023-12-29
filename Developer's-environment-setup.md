@@ -65,7 +65,7 @@ W konfiguracji Vagranta katalog projektu (czyli `projektzapisy/`) na naszym komp
   ```console
   (env3) vagrant@ubuntu-focal:/vagrant/zapisy$ python manage.py makemigrations
   ```
-- Aby przetestować nasze zmiany na backend'ie należy skorzystać z unit testów. Aby je wywołać należy wewnątrz maszyny wirtualnej wejść do 
+- Aby przetestować nasze zmiany na backendzie, należy skorzystać z unit testów. Aby je wywołać, należy wewnątrz maszyny wirtualnej wejść do 
   katalogu `/vagrant/zapisy` i odpalić polecenie:
   ```console
   (env3) vagrant@ubuntu-focal:/vagrant/zapisy$ python manage.py test
@@ -80,26 +80,26 @@ W konfiguracji Vagranta katalog projektu (czyli `projektzapisy/`) na naszym komp
   - Nie wrzucamy do repozytorium plików z windowsowymi końcami linii; 
 
   Należy ustawienie Git-a [`core.autocrlf` ustawić na `input`](https://stackoverflow.com/a/41282375).
-- Użytkownicy **Windows 11** mogą napotkać problemy związane z wydajnością maszyn wirtualnych uruchamianych w VirtualBoxie, w szczególności naszej deweloperskiej wersji systemu zapisów. Jeśli maszyna uruchamia się podejrzanie długo, a w jej podglądzie widzimy ikonkę żółwika w prawym dolnym rogu, to należy się upewnić, że wyłączona jest opcja "Integralność pamięci" pod "Ustawienia > Prywatność i zabezpieczenia > Zabezpieczenia Windows > Zabezpieczenia urządzenia > Izolacja rdzenia", która może uniemożliwić VirtualBoxowi korzystanie z odpowiedniej akceleracji. Ponadato w "Funkcjach systemu Windows" (Panel Sterowania > Programy > Włącz lub wyłącz funkcje systemu Windows) należy wyłączyć 3 opcje: "Platforma maszyny wirtualnej", "Podsystem Windows dla systemu Linux" oraz "Hyper-V", a następnie zrestartować komputer. Wtedy zamiast ikonki żółwika powinna się pojawić biała literka "V" na niebieskim tle (czwartka ikonka od prawej w panelu Virtual Boxa). 
-- Przed pushowaniem zmian należy zainstalować yarn i w katalogu /zapisy wpisać polecenie
-  ```console 
-  ja@mojkomputer:projektzapisy/zapisy$ yarn prettier --check apps
-  ```
-  które wypisze nazwy plików, w których są problemy z formatowaniem lub
+- Użytkownicy **Windows 11** mogą napotkać na problemy związane z wydajnością maszyn wirtualnych uruchamianych w VirtualBoxie, w szczególności naszej deweloperskiej wersji systemu zapisów. Jeśli maszyna uruchamia się podejrzanie długo, a w jej podglądzie w VB widzimy ikonkę żółwika w prawym dolnym rogu, to należy się upewnić, że wyłączona jest opcja "Integralność pamięci" pod "Ustawienia / Prywatność i zabezpieczenia / Zabezpieczenia Windows / Zabezpieczenia urządzenia / Izolacja rdzenia", która może uniemożliwić VirtualBoxowi korzystanie z odpowiedniej akceleracji. Ponadato w "Funkcjach systemu Windows" ("Panel Sterowania / Programy / Włącz lub wyłącz funkcje systemu Windows") należy wyłączyć trzy opcje: "Platforma maszyny wirtualnej", "Podsystem Windows dla systemu Linux" oraz "Hyper-V", a następnie zrestartować komputer. Wtedy zamiast ikonki żółwika powinna się pojawić biała literka "V" na niebieskim tle (czwarta ikonka od prawej w panelu VB). 
+- Jeśli nie korzystamy z IDE (np. VS Code) z odpowiednio skonfigurowanymi wtyczkami lintera, warto osobno sprawdzić formatowanie kodu przed spushowaniem zmian (w przeciwnym wypadku ryzykujemy, że niezgodności zostaną wykryte dopiero przez GitHub Actions, dostaniemy o tym niepokojącego maila, i będziemy trzeba zrobić kolejny _push_). Najłatwiej zrobić to łącząc się z maszyną wirtualną (`vagrant ssh`) i wykonując w jej katalogu `/vagrant/zapisy` polecenia
   ```console
-  ja@mojkomputer:projektzapisy/zapisy$ yarn prettier --write apps
+  $ python3 -m flake8 --statistics .
+  $ yarnpkg prettier --check apps/ 
   ```
-  które od razu sformatuje pliki. To pomoże uniknąć problemów z linterem – narzędziem do testów przeprowadzanych na githubie po zapushowaniu, które 
-  sprawdza napisany kod pod kątem błedów z formatowaniem.
-
-- podczas debbugingu przydatna może okazać się możliwość wyświetlania różnych wartości. Często robi się to za pomocną zwykłych print statementów, aczkolwiek to podejście nie zadziała przy Systemie Zapisów i należy skorzystać z loggowania. W wybranym module należy użyć np. biblioteki logging:
+  które skontrolują odpowiednio źródła Pythona oraz JS itp. (w tym drugim przypadku tylko w podkatalogu `apps/`; inne rzeczy, m.in. automatycznie wygenerowane, nas nie interesują). Ew. błędy w Pythonie należy skorygować ręcznie; dla JS trzeba (!) użyć polecenia
+  ```console
+  $ yarnpkg prettier --write apps/
+  ```
+  (i oczywiście scommitować zmiany). Analogiczne polecenia można wykonać na maszynie macierzystej, choć mogą wkraść się różnice m.in. w konfiguracji linterów czy nawet nazwach poleceń (w innych niż Ubuntu dystrybucjach `yarnpkg` może nazywać się `yarn`).
+- Tam, gdzie "normalnie" użyłybyśmy funkcji `print` do debugowania Pythonowych skryptów, warto zamiast tego użyć mechanizmu logów zapewnionego przez moduł `logging` ze standardowej biblioteki (używanego już zresztą bezpośrednio przez Django i dodatkowo w kilku miejscach jawnie w kodzie SZ), na przykład tak:
   ```python
   import logging
-  logging.basicConfig(level=logging.INFO,format='%(asctime)s [%(name)-20.20s]  %(message)s')
   logger = logging.getLogger(__name__)
-  logger.info('hello world')
+  logger.info('Hello, world!')
   ```
-  Zapisanego loga należy szukać w logach systemu, których lokalizacja jest określona w obiekcie LOGGING w pliku projektzapisy/zapisy/zapisy/settings.py (na dzień pisania tej informacji jest to plik /vagrant/zapisy/logs/djangoproject.log)
+  Informacja trafi do pliku wskazanego w konfiguracji w `settings.py` (słownik `LOGGING`), czyli, o ile nic tam się nie zmieni, do `zapisy/logs/djangoproject.log`.
+  
+  To, co skrypty piszą na `stderr` (ale z jakiegoś powodu już nie na `stdout`), dostępne jest przez `journalctl` zgodnie z działaniem `systemd`, jako którego usługa uruchamiany jest serwer Django. Możemy więc zamiast powyższego faktycznie użyć funkcji `print` (z kwargumentem `file=sys.stderr`), a potem na maszynie wirtualnej (`vagrant ssh`) wykonać `sudo journalctl -u runserver.service`.
 
 # Podziękowania
 
