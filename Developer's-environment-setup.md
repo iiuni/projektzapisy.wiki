@@ -21,6 +21,25 @@ PS C:\Users\user> winget install vagrant
 PS C:\Users\user> winget install virtualbox
 ```
 
+### Zmiany dla Ubuntu 24.04, nowych Debianów i być może nie tylko
+
+Vagrant został wycofany z domyślnych repozytoriów Debiana (po [dyskusji](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1049999)) i Ubuntu (począwszy [?] od wersji `noble`) w związku z rezygnacją z licencji MIT na rzecz Business Source Licence. Binarki są nadal dostępne w [repozytorium dostawcy](https://www.hashicorp.com/official-packaging-guide), przy czym (stan na 2024-05-10) jeszcze nie dla wersji `noble` ([_Techniker ist informiert_](https://github.com/hashicorp/vault/issues/26667#issuecomment-2083615169)).
+
+W związku z tym należy w `/etc/apt/sources.list.d/hashicorp.list` nazwę wersji np. na `jammy` – tak zainstalowany Vagrant wydaje się działać; niezgodność numerów wersji VirtualBoxa oraz _guest additions_, o której jesteśmy ostrzegani podczas bootowania maszyny wirtualnej, to ponoć żaden problem.
+
+<details><summary>Jak nie udało się zdusić tego komunikatu</summary>
+
+Wydawało się, że problem powinno rozwiązać polecenie `VBoxManage guestcontrol id_lub_nazwa_VM updateguestadditions`, docelowo najlepiej umieszczone w `VagrantFile`. Żeby miało szansę zadziałać bez specyfikowania kolejnych opcji, konieczne było zainstalowanie pakietu `virtualbox-guest-additions-iso`, ale nawet z nim skończyło się to
+```
+VBoxManage: error: Guest Additions update failed
+VBoxManage: error: Running update file "/bin/sh" on guest failed: VERR_INTERNAL_ERROR_5
+VBoxManage: error: Details: code VBOX_E_IPRT_ERROR (0x80bb0005), component GuestSessionWrap, interface IGuestSession
+VBoxManage: error: Context: "RTEXITCODE gctlHandleUpdateAdditions(PGCTLCMDCTX, int, char**)" at line 2844 of file VBoxManageGuestCtrl.cpp
+VBoxManage: error: Running update file "/bin/sh" on guest failed: VERR_INTERNAL_ERROR_5.
+```
+Możliwe, że problem (podobno, przypomnijmy, bez znaczenia) sam ustąpi, kiedy (jeśli?) zaktualizowany zostanie dostępny obraz, z którego korzysta nasza maszyna wirtualna, co może, ale zdecydowanie nie musi, mieć coś wspólnego z oficjalnym wsparciem dla najnowszego Ubuntu (wraz z jego świeżą wersją VB) przez dostawcę Vagranta.
+</details>
+
 ## Uruchamianie developerskiej wersji Systemu Zapisów
 
 Klonujemy niniejsze repozytorium na swój komputer. Następnie otwieramy terminal w jego głównym katalogu (albo którymkolwiek podkatalogu) i wydajemy polecenie:
