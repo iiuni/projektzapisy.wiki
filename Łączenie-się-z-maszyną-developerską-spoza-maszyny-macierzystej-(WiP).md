@@ -1,4 +1,5 @@
-Wstęp TODO
+Wstęp TODO  
+(Na Ubuntu i Windowsie działa out of the box)
 
 ## Odblokowanie portu
 
