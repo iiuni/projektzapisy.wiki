@@ -22,13 +22,13 @@ Możemy sprwadzić czy nasz system korzysta z `ufw` za pomocą polecenia:
 ### iptables
 Jeśli nasz system nie korzysta z `ufw`, nie musimy go instalować lub włączać. Możemy skorzystać z podstawowego narzędzia, jakim jest `iptabels`.
 
-W celu dodania zasady, która umożliwi konkretnemu urządzeniu łącznie się z portem 8000 maszyn macierzystej poprzez TCP należy wykonać  polecenie  
+W celu dodania zasady, która umożliwi konkretnemu urządzeniu łącznie się z portem 8000 maszyn macierzystej poprzez TCP należy wykonać  polecenie:
 ```bash
 # iptables -A INPUT -p tcp --dport 8000 -s a.b.c.d -j ACCEPT
 ```
 gdzie `a.b.c.d` to adres urządzenia, z którego chcemy się połączyć (np. `192.168.0.6`). Możemy również pozwolić na połączenia z dowolnego urządzenia w sieci lokalnej. W tym celu jako adres należy podać adres podsieci np. `192.168.0.0/24`.
 
-W celu usunięcia dodanej w ten sposób zasady filtrowania korzystamy z podobnego polecania, jedyna zmiana to `-D` (delete) zamiast `-A` (append).
+W celu usunięcia dodanej w ten sposób zasady filtrowania korzystamy z podobnego polecania, jedyna zmiana to `-D` (delete) zamiast `-A` (append):
 ```bash
 # iptables -D INPUT -p tcp --dport 8000 -s a.b.c.d -j ACCEPT
 ```
