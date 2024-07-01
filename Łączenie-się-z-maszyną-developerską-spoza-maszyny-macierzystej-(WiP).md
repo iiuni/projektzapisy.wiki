@@ -14,7 +14,7 @@ Natomiast na systemach Windows za pomocą poleceń `ipconfig` i `hostname`.
 ## Odblokowanie portu
 Jeśli po wykonaniu powyższych instrukcji nie możemy połączyć się z serwerem, prawdopodobnie oznacza to, że nasz firewall blokuje to połączenie. W zależności od wykorzystywanego firewalla niezbędne będzie wykonanie innych poleceń, natomiast my ograniczymy się do programu `iptables`, który służy do konfiguracji zasad filtrowania pakietów firewalla wbudowanego w jądro Linuxa oraz do `ufw`, który jest prostszym frontendem dla `iptabels`.
 
-Możemy sprwadzić czy nasz system korzysta z `ufw` za pomocą polecenia:
+Możemy sprawadzić czy nasz system korzysta z `ufw` za pomocą polecenia:
 ```bash
 # ufw status
 ```
