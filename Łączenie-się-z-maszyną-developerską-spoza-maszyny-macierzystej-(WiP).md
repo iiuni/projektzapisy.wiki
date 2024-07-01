@@ -34,7 +34,7 @@ W celu usunięcia dodanej w ten sposób zasady filtrowania korzystamy z podobneg
 ```
 
 ### ufw
-Korzystajc z `ufw` należy wkonać analogiczne polecenie:
+Korzystając z `ufw` należy wkonać analogiczne polecenie:
 ```bash
 # ufw allow from a.b.c.d to any port 8000 proto tcp
 ```
