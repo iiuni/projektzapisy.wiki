@@ -23,21 +23,13 @@ PS C:\Users\user> winget install virtualbox
 
 ### Zmiany dla Ubuntu 24.04, nowych Debianów i być może nie tylko
 
-Vagrant został wycofany z domyślnych repozytoriów Debiana (po [dyskusji](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1049999)) i Ubuntu (począwszy [?] od wersji `noble`) w związku z rezygnacją z licencji MIT na rzecz Business Source Licence. Binarki są nadal dostępne w [repozytorium dostawcy](https://www.hashicorp.com/official-packaging-guide), przy czym (stan na 2024-05-10) jeszcze nie dla wersji `noble` ([_Techniker ist informiert_](https://github.com/hashicorp/vault/issues/26667#issuecomment-2083615169)).
+Vagrant został wycofany z domyślnych repozytoriów Debiana (po [dyskusji](https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1049999)) i Ubuntu (począwszy [?] od wersji `noble`) w związku z rezygnacją z licencji MIT na rzecz Business Source Licence. Binarki są nadal dostępne w [repozytorium dostawcy](https://www.hashicorp.com/official-packaging-guide) i to z niego należy skorzystać, jeśli zależy nam na najnowszej wersji Vagranta. (Dodatkowo przy tej konfiguracji pod Ubuntu 24.04 dostajemy jeszcze podczas bootowania ostrzeżenie o niezgodność numerów wersji VirtualBoxa oraz _guest additions_, ale to ponoć żaden problem.)
 
-W związku z tym należy w `/etc/apt/sources.list.d/hashicorp.list` nazwę wersji np. na `jammy` – tak zainstalowany Vagrant wydaje się działać; niezgodność numerów wersji VirtualBoxa oraz _guest additions_, o której jesteśmy ostrzegani podczas bootowania maszyny wirtualnej, to ponoć żaden problem.
+<details><summary>Jak można próbować zdusić ten komunikat (choć nie wiadomo, czy ma to sens)</summary><br/>
 
-<details><summary>Jak nie udało się zdusić tego komunikatu</summary>
+Jeśli wykonamy `vagrant plugin install vagrant-vbguest`, to podczas tworzenia nowej maszyny wirtualnej powyższy komunikat zmieni się, a przede wszystkim na maszynie wirtualnej zostaną pobrane i zainstalowane nowe pakiety (bodajże `build-essential` oraz `dkms` i ich zależności) oraz same _guest additions_. Przy kolejnych uruchomieniach maszyny wirtualnej dostajemy już tylko komunikat o tym, że wszystkie numery wersji są super. (Jeśli wtyczkę do Vagranta zainstalujemy, kiedy maszyna wirtualna jest już stworzona, należy wykonać jeszcze `vagrant vbguest --do install.) Całość jednak istotnie wydłuża proces tworzenia maszyny wirtualnej, więc może być niezbyt wartościową stratą czasu (i cykli procesora).
 
-Wydawało się, że problem powinno rozwiązać polecenie `VBoxManage guestcontrol id_lub_nazwa_VM updateguestadditions`, docelowo najlepiej umieszczone w `VagrantFile`. Żeby miało szansę zadziałać bez specyfikowania kolejnych opcji, konieczne było zainstalowanie pakietu `virtualbox-guest-additions-iso`, ale nawet z nim skończyło się to
-```
-VBoxManage: error: Guest Additions update failed
-VBoxManage: error: Running update file "/bin/sh" on guest failed: VERR_INTERNAL_ERROR_5
-VBoxManage: error: Details: code VBOX_E_IPRT_ERROR (0x80bb0005), component GuestSessionWrap, interface IGuestSession
-VBoxManage: error: Context: "RTEXITCODE gctlHandleUpdateAdditions(PGCTLCMDCTX, int, char**)" at line 2844 of file VBoxManageGuestCtrl.cpp
-VBoxManage: error: Running update file "/bin/sh" on guest failed: VERR_INTERNAL_ERROR_5.
-```
-Możliwe, że problem (podobno, przypomnijmy, bez znaczenia) sam ustąpi, kiedy (jeśli?) zaktualizowany zostanie dostępny obraz, z którego korzysta nasza maszyna wirtualna, co może, ale zdecydowanie nie musi, mieć coś wspólnego z oficjalnym wsparciem dla najnowszego Ubuntu (wraz z jego świeżą wersją VB) przez dostawcę Vagranta.
+Można oczywiście jeszcze zastanowić się, jak robić to lepiej, przykładowo stworzyć lokalny _box_ z Ubuntu, na którym już będą zainstalowane ww. pakiety i ew. pobrane _VirtualBox Guest Additions ISO_, żeby powtarzającym się działaniem wtyczki `vbguest` była tylko sama instalacja _guest additions_. Być może zamiast pobierania ww. ISO wystarczy mieć zainstalowany na maszynie _macierzystej_ pakiet `virtualbox-guest-additions-iso`, i sama wtyczka `vbguest` też nie jest chyba potrzebna (tj. pożądany efekt powinno się uzyskać przy użyciu samych poleceń VirtualBoksa, m.in. np. `VBoxManage guestcontrol id_lub_nazwa_VM updateguestadditions`), ale to tylko spekulacje do dalszego sprawdzenia.
 </details>
 
 ## Uruchamianie developerskiej wersji Systemu Zapisów
