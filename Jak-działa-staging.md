@@ -1,4 +1,4 @@
-Serwer stagingowy służy do testowania większych zmian przed wrzuceniem je na produkcję.
+Serwer stagingowy służy do testowania większych zmian przed wrzuceniem ich na produkcję.
 Jego konfiguracja jest możliwie najbardziej zbliżona do konfiguracji produkcyjnej.
 W szczególności obydwa serwery są konfigurowane tymi samymi skryptami Chef-a.
 
