@@ -30,7 +30,7 @@ Vagrant został wycofany z domyślnych repozytoriów Debiana (po [dyskusji](http
 Jeśli wykonamy `vagrant plugin install vagrant-vbguest`, to podczas tworzenia nowej maszyny wirtualnej powyższy komunikat zmieni się, a przede wszystkim na maszynie wirtualnej zostaną pobrane i zainstalowane nowe pakiety (bodajże `build-essential` oraz `dkms` i ich zależności) oraz same _guest additions_. Przy kolejnych uruchomieniach maszyny wirtualnej dostajemy już tylko komunikat o tym, że wszystkie numery wersji są super. (Jeśli wtyczkę do Vagranta zainstalujemy, kiedy maszyna wirtualna jest już stworzona, należy wykonać jeszcze `vagrant vbguest --do install`.) Całość jednak istotnie wydłuża proces tworzenia maszyny wirtualnej, więc może być niezbyt wartościową stratą czasu (i cykli procesora).
 
 Można oczywiście jeszcze zastanowić się, jak robić to lepiej, przykładowo stworzyć lokalny _box_ z Ubuntu, na którym już będą zainstalowane ww. pakiety i ew. pobrane _VirtualBox Guest Additions ISO_, żeby powtarzającym się działaniem wtyczki `vbguest` była tylko sama instalacja _guest additions_. Być może zamiast pobierania ww. ISO wystarczy mieć zainstalowany na maszynie _macierzystej_ pakiet `virtualbox-guest-additions-iso`, i sama wtyczka `vbguest` też nie jest chyba potrzebna (tj. pożądany efekt powinno się uzyskać przy użyciu samych poleceń VirtualBoksa, m.in. np. `VBoxManage guestcontrol id_lub_nazwa_VM updateguestadditions`), ale to tylko spekulacje do dalszego sprawdzenia.
-</details>
+</details> 
 
 ## Uruchamianie developerskiej wersji Systemu Zapisów
 
@@ -66,6 +66,13 @@ W konfiguracji Vagranta katalog projektu (czyli `projektzapisy/`) na naszym komp
 
 # Inne porady
 
+- Maszyna wirtualna może wejść w konflikt z BIOSem, a konkretnie Secure Boot może blokować jej poprawne uruchomienie. Należy wtedy podążyć jedną z dwóch ścieżek - wyłączyć Secure Boot w ustawieniach BIOSa albo ustawić klucz MOK:
+  ```console
+  ja@mojkomputer:projektzapisy$ openssl req -new -x509 -newkey rsa:2048 -keyout MOK.priv -outform DER -out MOK.der -nodes -days 36500 -subj "/CN=Nazwa_Klucza/"
+  ja@mojkomputer:projektzapisy$ sudo /usr/src/linux-headers-$(uname -r)/scripts/sign-file sha256 ./MOK.priv ./MOK.der $(modinfo -n vboxdrv)
+  ja@mojkomputer:projektzapisy$ sudo mokutil --import MOK.der
+  ```
+  Po trzecim poleceniu użytkownik zostanie poproszony o wymyślenie hasła. Będzie ono potrzebne tylko raz, przy ponownym uruchomieniu komputera. Restartujemy system. Na ekranie pojawi się nietypowy, niebieski ekran. Poprawna sekwencja dalszych kroków to kliknięcie Enroll MOK, Continue, Yes, wpisanie ustalonego przed chwilą hasła, Reboot. Właściwie wykonana procedura powinna pozwolić na uruchamianie maszyny wirtualnej przy jednoczesnym zachowaniu włączonego Secure Boot.
 - Live-kompilator assetów nie poradzi sobie, gdy dodajemy nowy _bundle_ (w pliku `asset-defs.js`) lub jakieś zależności (do pliku `package.json`). Musimy wtedy zrestartować maszynę wirtualną (poleceniem `vagrant reload`).
 - Gdy dodajemy jakąś zależność Pythonową (do plików `requirements.*.txt`), musimy przeprowadzić jeszcze raz _provisioning_.
 - Jeśli chcemy, by Django wygenerowało nam migracje po zmianach w strukturze bazy danych, musimy zalogować się do maszyny wirtualnej:
