@@ -39,7 +39,7 @@ Można oczywiście jeszcze zastanowić się, jak robić to lepiej, przykładowo
 </details> 
 
 ### Uruchamianie systemu na komputerach z ARM (w tym Apple Silicon):
-Należy w pliku `Vagrantfile` zastąpić `ubuntu/codename64` _boxem_ `bento/ubuntu-numer` (np. `ubuntu/jammy64` zastąpić `bento/ubuntu-22.04`). Reszta powinna działać tak jak na normalnym komputerze.
+Należy w pliku `Vagrantfile` zastąpić `ubuntu/codename64` _boxem_ `bento/ubuntu-numer` (np. `ubuntu/jammy64` zastąpić `bento/ubuntu-22.04`). Reszta powinna działać tak jak na normalnym komputerze. Należy pamiętać, by ta podmiana była trzymana lokalnie (np. w osobnym branchu, do którego merge'owany byłby aktualny `master-dev`) i nie została wpushowana do jakiegoś PR do "zwykłego" `master-dev`.
 
 ## Uruchamianie developerskiej wersji Systemu Zapisów
 
