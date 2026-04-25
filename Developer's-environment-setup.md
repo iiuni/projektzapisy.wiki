@@ -38,8 +38,8 @@ Jeśli wykonamy `vagrant plugin install vagrant-vbguest`, to podczas tworzenia 
 Można oczywiście jeszcze zastanowić się, jak robić to lepiej, przykładowo stworzyć lokalny _box_ z Ubuntu, na którym już będą zainstalowane ww. pakiety i ew. pobrane _VirtualBox Guest Additions ISO_, żeby powtarzającym się działaniem wtyczki `vbguest` była tylko sama instalacja _guest additions_. Być może zamiast pobierania ww. ISO wystarczy mieć zainstalowany na maszynie _macierzystej_ pakiet `virtualbox-guest-additions-iso`, i sama wtyczka `vbguest` też nie jest chyba potrzebna (tj. pożądany efekt powinno się uzyskać przy użyciu samych poleceń VirtualBoksa, m.in. np. `VBoxManage guestcontrol id_lub_nazwa_VM updateguestadditions`), ale to tylko spekulacje do dalszego sprawdzenia.
 </details> 
 
-## Uruchamianie systemu na komputerach z ARM (w tym Apple Silicon):
-Należy w pliku `Vagrantfile` zastąpić `ubuntu/codename64` _boxem_ `bento/ubuntu-numer` (np. `ubuntu/jammy64` zastąpić `bento-ubuntu-22.04`). Reszta powinna działać tak jak na normalnym komputerze.
+### Uruchamianie systemu na komputerach z ARM (w tym Apple Silicon):
+Należy w pliku `Vagrantfile` zastąpić `ubuntu/codename64` _boxem_ `bento/ubuntu-numer` (np. `ubuntu/jammy64` zastąpić `bento/ubuntu-22.04`). Reszta powinna działać tak jak na normalnym komputerze.
 
 ## Uruchamianie developerskiej wersji Systemu Zapisów
 
