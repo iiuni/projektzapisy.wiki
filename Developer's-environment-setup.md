@@ -21,11 +21,11 @@ PS C:\Users\user> winget install vagrant
 PS C:\Users\user> winget install virtualbox
 ```
 
-### macOS (w tym ARM!)
-
-macOS:
+macOS (w tym ARM!):
+```console
 ja@mojmacwcaleniekomputer:~$ brew install virtualbox # lepiej zainstalować konkretną wersję z https://www.virtualbox.org/wiki/Downloads
 ja@mojmacwcaleniekomputer:~$ brew install hashicorp/tap/hashicorp-vagrant
+```
 
 ### Zmiany dla Ubuntu 24.04, nowych Debianów i być może nie tylko
 
