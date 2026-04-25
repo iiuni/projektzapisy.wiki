@@ -8,18 +8,24 @@ Maszyna dla developera jest skonfigurowana tak, by nie różnić się zanadto od
 
 ## Instalacja oprogramowania
 
-Na swoim komputerze musimy mieć zainstalowany [Virtualbox](https://www.virtualbox.org/), który pozwala nam uruchamiać maszyny wirtualne, oraz [Vagrant](https://www.vagrantup.com/), który potrafi tymi maszynami zarządzać i je łatwo konfigurować. W naszym projekcie mamy taką konfigurację, w pliku [`Vagrantfile`](https://github.com/iiuni/projektzapisy/blob/master-dev/Vagrantfile). Oba programy da się zainstalować na każdym sensownym systemie operacyjnym — w Ubuntu można skorzystać z wersji w repozytorium:
+Na swoim komputerze musimy mieć zainstalowany [Virtualbox](https://www.virtualbox.org/), który pozwala nam uruchamiać maszyny wirtualne, oraz [Vagrant](https://www.vagrantup.com/), który potrafi tymi maszynami zarządzać i je łatwo konfigurować. W naszym projekcie mamy taką konfigurację, w pliku [`Vagrantfile`](https://github.com/iiuni/projektzapisy/blob/master-dev/Vagrantfile). Oba programy da się zainstalować na każdym sensownym systemie operacyjnym — przykładowe polecenia (należy zwrócić uwagę na wersję VirtualBox, czy współgra z Vagrantem):
 
+Ubuntu:
 ```console
 ja@mojkomputer:~$ sudo apt install virtualbox vagrant
 ```
 
-Analogicznie polecenia na Windowsie:
-
+Windows:
 ```console
 PS C:\Users\user> winget install vagrant
 PS C:\Users\user> winget install virtualbox
 ```
+
+### macOS (w tym ARM!)
+
+macOS:
+ja@mojmacwcaleniekomputer:~$ brew install virtualbox # lepiej zainstalować konkretną wersję z https://www.virtualbox.org/wiki/Downloads
+ja@mojmacwcaleniekomputer:~$ brew install hashicorp/tap/hashicorp-vagrant
 
 ### Zmiany dla Ubuntu 24.04, nowych Debianów i być może nie tylko
 
@@ -31,6 +37,9 @@ Jeśli wykonamy `vagrant plugin install vagrant-vbguest`, to podczas tworzenia 
 
 Można oczywiście jeszcze zastanowić się, jak robić to lepiej, przykładowo stworzyć lokalny _box_ z Ubuntu, na którym już będą zainstalowane ww. pakiety i ew. pobrane _VirtualBox Guest Additions ISO_, żeby powtarzającym się działaniem wtyczki `vbguest` była tylko sama instalacja _guest additions_. Być może zamiast pobierania ww. ISO wystarczy mieć zainstalowany na maszynie _macierzystej_ pakiet `virtualbox-guest-additions-iso`, i sama wtyczka `vbguest` też nie jest chyba potrzebna (tj. pożądany efekt powinno się uzyskać przy użyciu samych poleceń VirtualBoksa, m.in. np. `VBoxManage guestcontrol id_lub_nazwa_VM updateguestadditions`), ale to tylko spekulacje do dalszego sprawdzenia.
 </details> 
+
+## Uruchamianie systemu na komputerach z ARM (w tym Apple Silicon):
+Należy w pliku `Vagrantfile` zastąpić `ubuntu/codename64` _boxem_ `bento/ubuntu-numer` (np. `ubuntu/jammy64` zastąpić `bento-ubuntu-22.04`). Reszta powinna działać tak jak na normalnym komputerze.
 
 ## Uruchamianie developerskiej wersji Systemu Zapisów
 
